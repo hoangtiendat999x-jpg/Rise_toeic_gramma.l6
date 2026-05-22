@@ -1,0 +1,1071 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Học Ngoại Ngữ Tương Tác - Quá Khứ Đơn</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { font-family: 'Inter', sans-serif !important; }
+        .conv-scrollbar::-webkit-scrollbar { width: 6px; }
+        .conv-scrollbar::-webkit-scrollbar-track { background: transparent; }
+        .conv-scrollbar::-webkit-scrollbar-thumb { background-color: #e5e7eb; border-radius: 20px; }
+        .conv-scrollbar::-webkit-scrollbar-thumb:hover { background-color: #d1d5db; }
+        .no-select { user-select: none; -webkit-user-select: none; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        .animate-fade-in { animation: fadeIn 0.3s ease-out forwards; }
+    </style>
+</head>
+<body class="h-screen flex flex-col bg-gray-50 overflow-hidden">
+
+    <header class="bg-[#c2410c] text-white p-5 lg:px-8 flex items-center justify-between shadow-md shrink-0">
+        <div>
+            <h1 id="header-title" class="text-3xl font-bold uppercase tracking-wide">LEARNING HUB</h1>
+            <p id="header-subtitle" class="text-orange-100 text-sm tracking-[0.2em] uppercase mt-1 font-medium">LANGUAGE MASTERY</p>
+        </div>
+        <button class="border-2 border-white/70 hover:border-white hover:bg-white/10 text-white font-semibold py-2 px-6 rounded-full transition-all text-sm tracking-wide">
+            TOEIC: LESSON 6 (Grammar)
+        </button>
+    </header>
+
+    <nav class="bg-white border-b border-gray-200 shadow-sm shrink-0">
+        <div id="tabs-container" class="flex overflow-x-auto py-3 px-4 lg:px-8 gap-3 items-center md:justify-center" style="scrollbar-width: none;">
+        </div>
+    </nav>
+
+    <main id="main-container" class="flex-1 flex overflow-hidden relative">
+        <div id="left-panel" class="h-full overflow-y-auto bg-white" style="width: 50%;"></div>
+        <div id="resizer" class="relative w-5 flex-shrink-0 cursor-col-resize flex flex-col items-center justify-center z-10 group hover:bg-gray-50">
+            <div id="resizer-line" class="absolute inset-y-0 w-[2px] bg-gray-200 transition-colors group-hover:bg-[#5850ec]"></div>
+            <div id="resizer-handle" class="z-10 bg-white border-2 border-gray-300 group-hover:border-[#5850ec] rounded-md h-12 w-6 flex items-center justify-center shadow-sm transition-colors">
+                <svg width="14" height="24" viewBox="0 0 24 24" fill="none" stroke="#64748B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="group-hover:stroke-[#5850ec] transition-colors" id="resizer-icon">
+                    <path d="M9 18l-6-6 6-6" /><path d="M15 18l6-6-6-6" />
+                </svg>
+            </div>
+        </div>
+        <div id="right-panel" class="h-full overflow-y-auto" style="width: 50%;"></div>
+    </main>
+
+    <footer class="bg-white border-t border-gray-200 py-4 px-5 lg:px-8 shrink-0 flex items-center justify-between gap-4 z-20 shadow-[0_-5px_15px_-3px_rgba(0,0,0,0.05)]">
+        <div class="flex items-center gap-3">
+            <input id="student-name" type="text" placeholder="HỌ VÀ TÊN CỦA BẠN..." class="border border-orange-200 rounded-md px-4 py-2.5 w-[280px] text-[14px] font-medium text-gray-800 placeholder-gray-400 focus:outline-none focus:border-[#ea580c] focus:ring-1 focus:ring-[#ea580c] transition-colors" />
+            
+            <!-- HỘP HIỂN THỊ TRẠNG THÁI LƯU TỰ ĐỘNG TRỰC QUAN -->
+            <div id="autosave-status" class="flex items-center text-xs text-green-600 font-semibold bg-green-50 px-3 py-1.5 rounded-full border border-green-200 transition-all duration-300">
+                <svg class="w-4 h-4 mr-1 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                </svg>
+                Đã lưu tự động
+            </div>
+        </div>
+        
+        <button id="submit-btn" onclick="submitAllWork()" class="bg-[#ea580c] hover:bg-[#c2410c] text-white font-bold text-[14px] px-8 py-2.5 rounded-md shadow-md transition-colors uppercase tracking-wide">
+            Nộp toàn bộ bài làm
+        </button>
+    </footer>
+
+    <script>
+        window.ANSWERS = {
+            'hoan-thanh': {
+                'ht-1': 'opened', 'ht-2': 'carried', 'ht-3': 'entered', 'ht-4': 'stood', 'ht-5': 'stared',
+                'ht-6': 'prepared', 'ht-7': 'gathered', 'ht-8': 'presented', 'ht-9': 'listened to', 'ht-10': 'examined',
+                'ht-11': 'reviewed', 'ht-12': 'approved', 'ht-13': 'assigned', 'ht-14': 'distributed', 'ht-15': 'typed',
+                'ht-16': 'adjusted', 'ht-17': 'submitted', 'ht-18': 'crossed', 'ht-19': 'ordered', 'ht-20': 'ate',
+                'ht-21': 'drank', 'ht-22': 'talked', 'ht-23': 'organized', 'ht-24': 'put away', 'ht-25': 'cleaned',
+                'ht-26': 'emptied', 'ht-27': 'closed', 'ht-28': 'hiked', 'ht-29': 'saw', 'ht-30': 'wore',
+                'ht-31': 'stopped', 'ht-32': 'paid for', 'ht-33': 'gave', 'ht-34': 'took off', 'ht-35': 'rested'
+            },
+            'chia-thi': {
+                'ct-1': 'wore', 'ct-2': 'used', 'ct-3': 'watered', 'ct-4': 'arranged', 'ct-5': 'put',
+                'ct-6': 'stopped', 'ct-7': 'read', 'ct-8': 'played', 'ct-9': 'watched', 'ct-10': 'studied',
+                'ct-11': 'slept', 'ct-12': 'sang', 'ct-13': 'had', 'ct-14': 'drove', 'ct-15': 'rode',
+                'ct-16': 'fixed', 'ct-17': 'lifted', 'ct-18': 'painted', 'ct-19': 'worked', 'ct-20': 'reached',
+                'ct-21': 'looked', 'ct-22': 'installed', 'ct-23': 'lay', 'ct-24': 'paid for', 'ct-25': 'swept',
+                'ct-26': 'tried', 'ct-27': 'polished', 'ct-28': 'displayed', 'ct-29': 'adjusted', 'ct-30': 'cooked',
+                'ct-31': 'climbed', 'ct-32': 'planted', 'ct-33': 'signed', 'ct-34': 'poured', 'ct-35': 'caught'
+            },
+            'tim-loi': {
+                'tl-1': 'A', 'tl-2': 'D', 'tl-3': 'B', 'tl-4': 'A', 'tl-5': 'B',
+                'tl-6': 'B', 'tl-7': 'A', 'tl-8': 'B', 'tl-9': 'A', 'tl-10': 'A',
+                'tl-11': 'A', 'tl-12': 'A', 'tl-13': 'A', 'tl-14': 'A', 'tl-15': 'A',
+                'tl-16': 'B', 'tl-17': 'A', 'tl-18': 'A', 'tl-19': 'A', 'tl-20': 'B',
+                'tl-21': 'A', 'tl-22': 'A', 'tl-23': 'A', 'tl-24': 'A', 'tl-25': 'A',
+                'tl-26': 'B', 'tl-27': 'A', 'tl-28': 'A', 'tl-29': 'A', 'tl-30': 'A',
+                'tl-31': 'B', 'tl-32': 'B', 'tl-33': 'A', 'tl-34': 'B', 'tl-35': 'B'
+            },
+            'grammar-mcq': {
+                'g-1': 'B', 'g-2': 'A', 'g-3': 'C', 'g-4': 'B', 'g-5': 'D',
+                'g-6': 'A', 'g-7': 'C', 'g-8': 'B', 'g-9': 'D', 'g-10': 'A',
+                'g-11': 'C', 'g-12': 'B', 'g-13': 'D', 'g-14': 'A', 'g-15': 'C',
+                'g-16': 'B', 'g-17': 'A', 'g-18': 'D', 'g-19': 'C', 'g-20': 'B',
+                'g-21': 'A', 'g-22': 'B', 'g-23': 'C', 'g-24': 'B', 'g-25': 'D',
+                'g-26': 'C', 'g-27': 'B', 'g-28': 'C', 'g-29': 'C', 'g-30': 'D',
+                'g-31': 'C', 'g-32': 'B', 'g-33': 'B', 'g-34': 'B', 'g-35': 'C'
+            }
+        };
+
+        window.EXPLANATIONS = {
+            'grammar-mcq': {
+                'g-1': { reason: 'Đáp án B (wore) đúng vì đây là quá khứ của "wear". A sai vì là hiện tại. C sai vì "wear" là động từ bất quy tắc, không thêm -ed. D sai vì "worn" là V3.', trans: 'Anh ấy đã mặc bộ vest và thắt cà vạt cho buổi thuyết trình ngày hôm qua.' },
+                'g-2': { reason: 'Đáp án A (installed) đúng vì có "last month" (dấu hiệu quá khứ đơn), động từ có quy tắc thêm -ed. Các đáp án còn lại chia ở thì hiện tại hoặc tiếp diễn.', trans: 'Người quản lý đã cài đặt một hệ thống mới trong văn phòng vào tháng trước.' },
+                'g-3': { reason: 'Đáp án C (arranged) đúng vì có "2 days ago", động từ có quy tắc tận cùng bằng "e" nên chỉ thêm "d". A, B, D sai dạng/thì.', trans: 'Họ đã sắp xếp đồ đạc trong phòng ngủ cách đây 2 ngày.' },
+                'g-4': { reason: 'Đáp án B (put) đúng vì "put" là động từ bất quy tắc có 3 cột giống nhau (put-put-put). "before leaving" chỉ hành động đã xảy ra. A, C, D sai dạng.', trans: 'Cô ấy đã đặt chiếc cốc lên bàn trước khi rời đi.' },
+                'g-5': { reason: 'Đáp án D (stopped) đúng vì "stop" tận cùng là 1 phụ âm, trước là 1 nguyên âm nên phải gấp đôi phụ âm cuối trước khi thêm -ed. A, B, C sai dạng.', trans: 'Người công nhân đã dừng máy khi nghe thấy tiếng động lạ.' },
+                'g-6': { reason: 'Đáp án A (read) đúng vì "read" là động từ bất quy tắc (read-read-read), "last night" là dấu hiệu quá khứ. B, C, D sai dạng/thì.', trans: 'Tôi đã đọc một cuốn sách rất thú vị về sân bay vào tối qua.' },
+                'g-7': { reason: 'Đáp án C (played) đúng vì "play" tận cùng là "y", trước là nguyên âm "a" nên chỉ thêm -ed. A, B, D sai quy tắc thêm -ed hoặc sai thì.', trans: 'Các học sinh đã chơi bóng đá trong công viên vào chiều hôm qua.' },
+                'g-8': { reason: 'Đáp án B (watched) đúng vì "watch" là động từ có quy tắc, thêm -ed. A, C, D sai dạng/thì.', trans: 'Chúng tôi đã xem một bộ phim trên màn hình vào tối qua.' },
+                'g-9': { reason: 'Đáp án D (studied) đúng vì "study" tận cùng là "y", trước là phụ âm "d" nên đổi "y" thành "i" rồi thêm -ed. A, B, C sai quy tắc hoặc sai thì.', trans: 'Anh ấy đã học chăm chỉ cho kỳ thi vào tuần trước.' },
+                'g-10': { reason: 'Đáp án A (slept) đúng vì đây là dạng quá khứ bất quy tắc của "sleep". B, C, D sai dạng/thì.', trans: 'Bố mẹ tôi đã ngủ trên ghế đá trong vườn.' },
+                'g-11': { reason: 'Đáp án C (sang) đúng vì đây là quá khứ bất quy tắc của "sing". A là hiện tại, B sai quy tắc, D là V3.', trans: 'Khán giả đã hát theo ca sĩ tại trung tâm.' },
+                'g-12': { reason: 'Đáp án B (had) đúng vì đây là quá khứ bất quy tắc của "have". A, C, D sai dạng/thì.', trans: 'Họ đã ăn một bữa lớn tại nhà hàng ngày hôm qua.' },
+                'g-13': { reason: 'Đáp án D (drove) đúng vì đây là quá khứ bất quy tắc của "drive". A là hiện tại, B sai quy tắc, C là V3.', trans: 'Nhân viên đã lái chiếc xe tải đến nhà kho.' },
+                'g-14': { reason: 'Đáp án A (rode) đúng vì đây là quá khứ bất quy tắc của "ride". B là hiện tại, C sai quy tắc, D là V3.', trans: 'Cô ấy đã đạp xe đến trường vào năm ngoái.' },
+                'g-15': { reason: 'Đáp án C (fixed) đúng vì "fix" là động từ có quy tắc, thêm -ed. A, B, D sai dạng/thì.', trans: 'Nhân viên thu ngân đã sửa quầy thanh toán bị hỏng.' },
+                'g-16': { reason: 'Đáp án B (lifted) đúng vì "lift" là động từ có quy tắc, thêm -ed. A, C, D sai dạng/thì.', trans: 'Anh ấy đã nhấc chiếc hộp nặng lên khỏi sàn nhà.' },
+                'g-17': { reason: 'Đáp án A (painted) đúng vì "paint" là động từ có quy tắc, thêm -ed. B, C, D sai dạng/thì.', trans: 'Nhóm đã sơn bức tường trong văn phòng màu trắng.' },
+                'g-18': { reason: 'Đáp án D (worked) đúng vì "work" là động từ có quy tắc, thêm -ed. A, B, C sai dạng/thì.', trans: 'Tôi đã làm việc cùng anh ấy trong một dự án vào quý trước.' },
+                'g-19': { reason: 'Đáp án C (reached) đúng vì "reach" là động từ có quy tắc, thêm -ed. A, B, D sai dạng/thì.', trans: 'Cô ấy đã với lấy cuốn sách trên kệ cao.' },
+                'g-20': { reason: 'Đáp án B (looked) đúng vì "look" là động từ có quy tắc, thêm -ed. Hành động đi kèm "saw" (quá khứ). A, C, D sai thì.', trans: 'Chúng tôi đã nhìn qua cửa sổ và thấy cái hồ.' },
+                'g-21': { reason: 'Đáp án A (lay) đúng vì "lay" là quá khứ của "lie" (nằm). B là hiện tại, C (lied) nghĩa là nói dối, D (lain) là V3.', trans: 'Con mèo đã nằm tựa vào hàng rào.' },
+                'g-22': { reason: 'Đáp án B (paid for) đúng vì "paid" là quá khứ bất quy tắc của "pay". A là hiện tại, C là tiếp diễn, D sai chính tả.', trans: 'Khách hàng đã thanh toán cho các mặt hàng tại quầy.' },
+                'g-23': { reason: 'Đáp án C (swept) đúng vì đây là quá khứ bất quy tắc của "sweep". A, B, D sai dạng.', trans: 'Người lao công đã quét nhà ngày hôm qua.' },
+                'g-24': { reason: 'Đáp án B (tried) đúng vì "try" đổi "y" thành "i" rồi thêm -ed. A, C, D sai quy tắc/thì.', trans: 'Ứng viên đã cố gắng trả lời tất cả các câu hỏi.' },
+                'g-25': { reason: 'Đáp án D (polished) đúng vì "polish" là động từ có quy tắc, thêm -ed. A, B, C sai thì/dạng.', trans: 'Anh ấy đã đánh bóng giày trước buổi phỏng vấn.' },
+                'g-26': { reason: 'Đáp án C (displayed) đúng vì "display" tận cùng là "y" trước là nguyên âm "a" nên chỉ thêm -ed. A, B, D sai quy tắc/thì.', trans: 'Cửa hàng đã trưng bày các sản phẩm mới vào tuần trước.' },
+                'g-27': { reason: 'Đáp án B (adjusted) đúng vì "adjust" là động từ có quy tắc, thêm -ed. A, C, D sai thì/dạng.', trans: 'Cô ấy đã điều chỉnh ngân sách cho dự án.' },
+                'g-28': { reason: 'Đáp án C (cooked) đúng vì "cook" là động từ có quy tắc, thêm -ed. A, B, D sai thì.', trans: 'Mẹ tôi đã nấu một bữa ăn ngon cho chúng tôi.' },
+                'g-29': { reason: 'Đáp án C (listened) đúng vì "listen" là động từ có quy tắc, thêm -ed. A, B, D sai thì.', trans: 'Chúng tôi đã chăm chú lắng nghe bài thuyết trình.' },
+                'g-30': { reason: 'Đáp án D (wrote) đúng vì đây là quá khứ bất quy tắc của "write". A là hiện tại, B sai quy tắc, C là V3.', trans: 'Nhân viên lễ trưng bày đã viết một ghi chú trên tờ giấy.' },
+                'g-31': { reason: 'Đáp án C (climbed) đúng vì "climb" là động từ có quy tắc, thêm -ed. A, B, D sai thì.', trans: 'Anh ấy đã trèo lên thang để lên mái nhà.' },
+                'g-32': { reason: 'Đáp án B (planted) đúng vì "plant" là động từ có quy tắc, thêm -ed. A, C, D sai thì.', trans: 'Họ đã trồng hoa trong vườn ngày hôm qua.' },
+                'g-33': { reason: 'Đáp án B (signed) đúng vì "sign" là động từ có quy tắc, thêm -ed. A, C, D sai thì.', trans: 'Người quản lý đã ký vào đơn đăng ký.' },
+                'g-34': { reason: 'Đáp án B (poured) đúng vì "pour" là động từ có quy tắc, thêm -ed. A, C, D sai thì.', trans: 'Cô ấy đã đổ nước vào bồn rửa.' },
+                'g-35': { reason: 'Đáp án C (caught) đúng vì đây là quá khứ bất quy tắc của "catch". A là hiện tại, B sai quy tắc, D là tiếp diễn.', trans: 'Cậu bé đã bắt quả bóng trong công viên.' }
+            },
+            'hoan-thanh': {
+                'ht-1': { reason: 'Dựa vào trạng từ "Yesterday", động từ "open" thêm -ed thành "opened".', trans: 'Hôm qua, ông John đã mở cửa văn phòng từ sớm.' },
+                'ht-2': { reason: '"carry" tận cùng "y" trước là phụ âm nên đổi "y" thành "i" rồi thêm -ed thành "carried".', trans: 'Ông ấy đã mang theo một thùng tài liệu nặng.' },
+                'ht-3': { reason: '"enter" là động từ có quy tắc, thêm -ed thành "entered".', trans: 'Khi ông ấy bước vào tòa nhà...' },
+                'ht-4': { reason: '"stand" là động từ bất quy tắc, chuyển thành "stood".', trans: '...các nhân viên đã đứng gần bàn làm việc.' },
+                'ht-5': { reason: '"stare" tận cùng bằng "e" nên chỉ thêm "d" thành "stared".', trans: 'Họ đã nhìn chằm chằm vào chiếc máy mới.' },
+                'ht-6': { reason: '"prepare" tận cùng bằng "e" nên chỉ thêm "d" thành "prepared".', trans: 'John đã chuẩn bị cho bài thuyết trình.' },
+                'ht-7': { reason: '"gather" là động từ có quy tắc, thêm -ed thành "gathered".', trans: 'Lúc 9 giờ sáng, nhóm đã tập trung tại phòng trung tâm.' },
+                'ht-8': { reason: '"present" là động từ có quy tắc, thêm -ed thành "presented".', trans: 'John đã trình bày kế hoạch mới trên màn hình.' },
+                'ht-9': { reason: '"listen" là động từ có quy tắc, thêm -ed thành "listened to".', trans: 'Khán giả đã lắng nghe anh ấy một cách cẩn thận.' },
+                'ht-10': { reason: '"examine" tận cùng bằng "e" nên chỉ thêm "d" thành "examined".', trans: 'Họ đã kiểm tra các biểu đồ...' },
+                'ht-11': { reason: '"review" là động từ có quy tắc, thêm -ed thành "reviewed".', trans: '...và đã xem xét ngân sách.' },
+                'ht-12': { reason: '"approve" tận cùng bằng "e" nên chỉ thêm "d" thành "approved".', trans: 'Người quản lý đã phê duyệt dự án.' },
+                'ht-13': { reason: '"assign" là động từ có quy tắc, thêm -ed thành "assigned".', trans: 'Sau cuộc họp, John đã giao nhiệm vụ cho nhóm.' },
+                'ht-14': { reason: '"distribute" tận cùng bằng "e" nên chỉ thêm "d" thành "distributed".', trans: 'Anh ấy đã phân phát các cuốn sổ tay.' },
+                'ht-15': { reason: '"type" tận cùng bằng "e" nên chỉ thêm "d" thành "typed".', trans: 'Nhân viên lễ tân đã gõ một email...' },
+                'ht-16': { reason: '"adjust" là động từ có quy tắc, thêm -ed thành "adjusted".', trans: '...và công nhân đã điều chỉnh thiết bị.' },
+                'ht-17': { reason: '"submit" tận cùng là 1 phụ âm trước là 1 nguyên âm, trọng âm rơi vào âm tiết thứ 2 nên gấp đôi "t" thành "submitted".', trans: 'Họ đã nộp báo cáo trước bữa trưa.' },
+                'ht-18': { reason: '"cross" là động từ có quy tắc, thêm -ed thành "crossed".', trans: 'Vào bữa trưa, họ đã băng qua đường để đến một nhà hàng.' },
+                'ht-19': { reason: '"order" là động từ có quy tắc, thêm -ed thành "ordered".', trans: 'Họ đã gọi thức ăn...' },
+                'ht-20': { reason: '"eat" là động từ bất quy tắc, chuyển thành "ate".', trans: '...và đã ăn một bữa ăn thịnh soạn.' },
+                'ht-21': { reason: '"drink" là động từ bất quy tắc, chuyển thành "drank".', trans: 'John đã uống một cốc nước.' },
+                'ht-22': { reason: '"talk" là động từ có quy tắc, thêm -ed thành "talked".', trans: 'Họ đã nói chuyện về hệ thống mới.' },
+                'ht-23': { reason: '"organize" tận cùng bằng "e" nên chỉ thêm "d" thành "organized".', trans: 'Vào buổi chiều... John đã sắp xếp lại bàn làm việc của mình...' },
+                'ht-24': { reason: '"put" là động từ bất quy tắc, giữ nguyên là "put away".', trans: '...và cất đi những cuốn kẹp tài liệu.' },
+                'ht-25': { reason: '"clean" là động từ có quy tắc, thêm -ed thành "cleaned".', trans: 'Người lao công đã dọn dẹp sàn nhà...' },
+                'ht-26': { reason: '"empty" tận cùng "y" trước là phụ âm nên đổi "y" thành "i" rồi thêm -ed thành "emptied".', trans: '...và đã đổ thùng rác.' },
+                'ht-27': { reason: '"close" tận cùng bằng "e" nên chỉ thêm "d" thành "closed".', trans: 'Lúc 5 giờ chiều... John đã đóng các cửa sổ.' },
+                'ht-28': { reason: '"hike" tận cùng bằng "e" nên chỉ thêm "d" thành "hiked".', trans: 'Anh ấy đã đi bộ qua công viên để về nhà.' },
+                'ht-29': { reason: '"see" là động từ bất quy tắc, chuyển thành "saw".', trans: 'Trên đường đi, anh ấy đã nhìn thấy một cửa hàng quần áo.' },
+                'ht-30': { reason: '"wear" là động từ bất quy tắc, chuyển thành "wore".', trans: 'Anh ấy đang mặc một chiếc áo len cũ...' },
+                'ht-31': { reason: '"stop" tận cùng là 1 phụ âm trước là 1 nguyên âm, gấp đôi "p" thành "stopped".', trans: '...vì vậy anh ấy đã dừng lại để mua một chiếc mới.' },
+                'ht-32': { reason: '"pay" là động từ bất quy tắc, chuyển thành "paid for".', trans: 'Anh ấy đã thanh toán cho nó ở quầy.' },
+                'ht-33': { reason: '"give" là động từ bất quy tắc, chuyển thành "gave".', trans: 'Thu ngân đã đưa cho anh ấy biên lai.' },
+                'ht-34': { reason: '"take off" là cụm động từ bất quy tắc, "take" chuyển thành "took off".', trans: 'Cuối cùng... anh ấy cởi giày...' },
+                'ht-35': { reason: '"rest" là động từ có quy tắc, thêm -ed thành "rested".', trans: '...và đã nghỉ ngơi trên giường.' }
+            },
+            'chia-thi': {
+                'ct-1': { reason: 'Quá khứ của "wear" là "wore". (Bất quy tắc)', trans: 'Cô ấy đã mặc một chiếc váy đẹp đến bữa tiệc tối qua.' },
+                'ct-2': { reason: '"use" thêm "d" thành "used". (Có quy tắc)', trans: 'Họ đã sử dụng máy tính để đánh máy báo cáo ngày hôm qua.' },
+                'ct-3': { reason: '"water" thêm "ed" thành "watered". (Có quy tắc)', trans: 'Anh ấy đã tưới cây trong vườn sáng nay.' },
+                'ct-4': { reason: '"arrange" thêm "d" thành "arranged". (Có quy tắc)', trans: 'Tôi đã sắp xếp những cuốn sách trên kệ vào tuần trước.' },
+                'ct-5': { reason: 'Quá khứ của "put" vẫn là "put". (Bất quy tắc)', trans: 'Người công nhân đã đặt thiết bị nặng xuống.' },
+                'ct-6': { reason: '"stop" gấp đôi "p" thêm "ed" thành "stopped". (Có quy tắc)', trans: 'Chiếc xe hơi đã dừng lại ở đèn giao thông.' },
+                'ct-7': { reason: 'Quá khứ của "read" viết là "read" (nhưng đọc khác). (Bất quy tắc)', trans: 'Tôi đã đọc tài liệu đó hai ngày trước.' },
+                'ct-8': { reason: '"play" thêm "ed" thành "played". (Có quy tắc)', trans: 'Chúng tôi đã chơi bóng đá trong công viên ngày hôm qua.' },
+                'ct-9': { reason: '"watch" thêm "ed" thành "watched". (Có quy tắc)', trans: 'Họ đã xem một bộ phim trên màn hình tối qua.' },
+                'ct-10': { reason: '"study" đổi "y" thành "i" và thêm "ed" thành "studied". (Có quy tắc)', trans: 'Học sinh đã học chăm chỉ cho kỳ thi.' },
+                'ct-11': { reason: 'Quá khứ của "sleep" là "slept". (Bất quy tắc)', trans: 'Đứa bé đã ngủ yên bình trong phòng ngủ.' },
+                'ct-12': { reason: 'Quá khứ của "sing" là "sang". (Bất quy tắc)', trans: 'Cô ấy đã hát một bài hát đáng yêu tại buổi hòa nhạc.' },
+                'ct-13': { reason: 'Quá khứ của "have" là "had". (Bất quy tắc)', trans: 'Chúng tôi đã có một bữa ăn tuyệt vời tại nhà hàng.' },
+                'ct-14': { reason: 'Quá khứ của "drive" là "drove". (Bất quy tắc)', trans: 'Anh ấy đã lái một chiếc xe tải đến trung tâm thành phố.' },
+                'ct-15': { reason: 'Quá khứ của "ride" là "rode". (Bất quy tắc)', trans: 'Cậu bé đã đạp xe đến trường ngày hôm qua.' },
+                'ct-16': { reason: '"fix" thêm "ed" thành "fixed". (Có quy tắc)', trans: 'Thợ máy đã sửa chữa máy móc ngày hôm qua.' },
+                'ct-17': { reason: '"lift" thêm "ed" thành "lifted". (Có quy tắc)', trans: 'Họ đã nâng tạ trong phòng tập.' },
+                'ct-18': { reason: '"paint" thêm "ed" thành "painted". (Có quy tắc)', trans: 'Chúng tôi đã sơn bức tường màu xanh lam.' },
+                'ct-19': { reason: '"work" thêm "ed" thành "worked". (Có quy tắc)', trans: 'Cô ấy đã làm việc trong văn phòng muộn vào tối qua.' },
+                'ct-20': { reason: '"reach" thêm "ed" thành "reached". (Có quy tắc)', trans: 'Anh ấy đã với lấy chiếc chìa khóa trên bàn.' },
+                'ct-21': { reason: '"look" thêm "ed" thành "looked". (Có quy tắc)', trans: 'Tôi đã nhìn qua cửa sổ.' },
+                'ct-22': { reason: '"install" thêm "ed" thành "installed". (Có quy tắc)', trans: 'Họ đã cài đặt một hệ thống mới ngày hôm qua.' },
+                'ct-23': { reason: 'Quá khứ của "lie" (nằm) là "lay". (Bất quy tắc)', trans: 'Con chó đã nằm trên sàn nhà cả buổi sáng.' },
+                'ct-24': { reason: 'Quá khứ của "pay" là "paid". (Bất quy tắc)', trans: 'Khách hàng đã thanh toán cho các mặt hàng tại quầy thanh toán.' },
+                'ct-25': { reason: 'Quá khứ của "sweep" là "swept". (Bất quy tắc)', trans: 'Cô ấy đã quét sàn của cửa hàng.' },
+                'ct-26': { reason: '"try" đổi "y" thành "i" và thêm "ed" thành "tried". (Có quy tắc)', trans: 'Ứng viên đã cố gắng trả lời câu hỏi.' },
+                'ct-27': { reason: '"polish" thêm "ed" thành "polished". (Có quy tắc)', trans: 'Anh ấy đã đánh bóng giày của mình.' },
+                'ct-28': { reason: '"display" thêm "ed" thành "displayed". (Có quy tắc)', trans: 'Cửa hàng đã trưng bày quần áo mới trong cửa sổ.' },
+                'ct-29': { reason: '"adjust" thêm "ed" thành "adjusted". (Có quy tắc)', trans: 'Chúng tôi đã điều chỉnh ngân sách vào quý trước.' },
+                'ct-30': { reason: '"cook" thêm "ed" thành "cooked". (Có quy tắc)', trans: 'Mẹ tôi đã nấu rau cho bữa tối.' },
+                'ct-31': { reason: '"climb" thêm "ed" thành "climbed". (Có quy tắc)', trans: 'Anh ấy đã trèo lên cầu thang để lên mái nhà.' },
+                'ct-32': { reason: '"plant" thêm "ed" thành "planted". (Có quy tắc)', trans: 'Họ đã trồng một cái cây trong vườn.' },
+                'ct-33': { reason: '"sign" thêm "ed" thành "signed". (Có quy tắc)', trans: 'Người quản lý đã ký vào mẫu đơn đăng ký.' },
+                'ct-34': { reason: '"pour" thêm "ed" thành "poured". (Có quy tắc)', trans: 'Người phục vụ đã rót nước vào cốc.' },
+                'ct-35': { reason: 'Quá khứ của "catch" là "caught". (Bất quy tắc)', trans: 'Tôi đã bắt xe buýt đến sân bay.' }
+            },
+            'tim-loi': {
+                'tl-1': { reason: 'Xét các phương án khác: B (sweater) là danh từ chỉ trang phục làm tân ngữ đứng sau động từ là đúng ngữ pháp; C (park) là danh từ chỉ địa điểm đứng sau giới từ "to the" là chính xác; D (yesterday) là trạng từ chỉ thời gian quá khứ đứng cuối câu hoàn toàn đúng. <br>Đáp án chọn A (weared) là sai vì "wear" là động từ bất quy tắc, dạng quá khứ cột 2 của nó là "wore" chứ không phải thêm "-ed". Sửa lỗi: "weared" → "wore".', trans: 'Cô ấy đã mặc một chiếc áo len đến công viên ngày hôm qua.' },
+                'tl-2': { reason: 'Xét các phương án khác: A (put) ở quá khứ vẫn giữ nguyên là "put" nên đúng; B (book) là danh từ chỉ vật làm tân ngữ đúng ngữ pháp; C (desk) làm tân ngữ chỉ vị trí sau giới từ "on" hoàn toàn đúng. <br>Đáp án chọn D (leaved) là sai vì "leave" là động từ bất quy tắc, quá khứ cột 2 của nó là "left". Sửa lỗi: "leaved" → "left".', trans: 'Anh ấy đã đặt cuốn sách lên bàn và rời đi.' },
+                'tl-3': { reason: 'Xét các phương án khác: A (students) là chủ ngữ số nhiều đúng ngữ pháp; C (playing) là động từ dạng V-ing bổ trợ đúng cấu trúc tiếp diễn; D (last week) là dấu hiệu thời gian của quá khứ đơn. <br>Đáp án chọn B (are) là sai vì thời gian trong câu xảy ra ở tuần trước ("last week"), không thể dùng thì hiện tại tiếp diễn với động từ tobe "are". Ta cần chia quá khứ đơn. Sửa lỗi: "are playing" → "played".', trans: 'Học sinh đã chơi bóng đá vào tuần trước.' },
+                'tl-4': { reason: 'Xét các phương án khác: B (vegetables) là danh từ làm tân ngữ phù hợp; C (shop) chỉ nơi chốn đi sau giới từ "at the" đúng cấu trúc; D (yesterday) là trạng từ quá khứ đúng nghĩa. <br>Đáp án chọn A (buyed) là sai vì "buy" là động từ bất quy tắc, dạng quá khứ cột 2 là "bought". Sửa lỗi: "buyed" → "bought".', trans: 'Tôi đã mua một số loại rau ở cửa hàng ngày hôm qua.' },
+                'tl-5': { reason: 'Xét các phương án khác: A (did not) là trợ động từ phủ định quá khứ phù hợp chủ ngữ "They"; C (school) là địa điểm đúng vị trí; D (yesterday) là trạng từ chỉ thời gian quá khứ đúng quy định. <br>Đáp án chọn B (went) là sai vì sau trợ động từ phủ định "did not" (didn\'t), động từ chính bắt buộc phải đưa về dạng nguyên thể nguyên bản không chia. Sửa lỗi: "went" → "go".', trans: 'Họ đã không đi đến trường ngày hôm qua.' },
+                'tl-6': { reason: 'Xét các phương án khác: A (Did) là trợ động từ nghi vấn đứng đầu câu quá khứ chính xác; C (homework) là danh từ làm tân ngữ phù hợp; D (night) đi sau "last" để tạo cụm trạng từ quá khứ đúng ngữ cảnh. <br>Đáp án chọn B (finished) là sai vì trong câu hỏi đã đảo trợ động từ "Did" lên đầu câu, động từ chính trong câu phải ở dạng nguyên thể. Sửa lỗi: "finished" → "finish".', trans: 'Cô ấy đã hoàn thành bài tập về nhà tối qua phải không?' },
+                'tl-7': { reason: 'Xét các phương án khác: B (big) là tính từ bổ nghĩa cho danh từ "meal" đúng; C (restaurant) đi sau cụm "at the" hợp lý; D (yesterday) phù hợp thời gian quá khứ. <br>Đáp án chọn A (eat) là sai vì hành động diễn ra hôm qua ("yesterday") cần được chia ở thì quá khứ đơn, "eat" là động từ bất quy tắc cần đổi sang cột 2. Sửa lỗi: "eat" → "ate".', trans: 'Chúng tôi đã ăn một bữa lớn tại nhà hàng ngày hôm qua.' },
+                'tl-8': { reason: 'Xét các phương án khác: A (manager) là chủ từ số ít xác định đúng; C (task) làm tân ngữ thích hợp; D (last Monday) là trạng từ chỉ thời gian quá khứ cụ thể. <br>Đáp án chọn B (assign) là sai vì trạng từ "last Monday" yêu cầu chia động từ ở quá khứ đơn, động từ có quy tắc "assign" cần thêm "-ed". Sửa lỗi: "assign" → "assigned".', trans: 'Người quản lý đã giao một nhiệm vụ mới vào thứ Hai tuần trước.' },
+                'tl-9': { reason: 'Xét các phương án khác: B (open) là động từ nguyên thể đứng sau giới từ chỉ mục đích "to" là đúng; C (door) làm tân ngữ phù hợp; D (locked) là tính từ bị động ở quá khứ sau "was" là chính xác. <br>Đáp án chọn A (tryed) là sai vì quy tắc thêm "-ed" cho động từ tận cùng bằng "y" và đứng trước là một phụ âm (r) yêu cầu ta phải đổi "y" thành "i" rồi mới thêm "-ed". Sửa lỗi: "tryed" → "tried".', trans: 'Cô ấy đã cố gắng mở cửa nhưng nó đã bị khóa.' },
+                'tl-10': { reason: 'Xét các phương án khác: B (car) là danh từ làm tân ngữ thích hợp; C (bank) chỉ nơi chốn đi với giới từ "near the" đúng; D (yesterday) trạng từ quá khứ chính xác. <br>Đáp án chọn A (stoped) là sai vì "stop" là động từ một âm tiết, có cấu trúc: 1 phụ âm + 1 nguyên âm + 1 phụ âm cuối (t-o-p), khi thêm đuôi "-ed" bắt buộc phải nhân đôi phụ âm cuối. Sửa lỗi: "stoped" → "stopped".', trans: 'Anh ấy đã dừng xe gần ngân hàng ngày hôm qua.' },
+                'tl-11': { reason: 'Xét các phương án khác: B (document) làm danh từ bổ ngữ trực tiếp đúng; C (project) đi sau giới từ "about the" hợp lý; D (carefully) là trạng từ bổ nghĩa cho động từ hành động chỉ cách thức đúng vị trí. <br>Đáp án chọn A (readed) là sai vì động từ "read" (đọc) là động từ bất quy tắc đặc biệt có 3 cột viết giống hệt nhau (read - read - read). Sửa lỗi: "readed" → "read".', trans: 'Tôi đã đọc tài liệu về dự án một cách cẩn thận.' },
+                'tl-12': { reason: 'Xét các phương án khác: B (beautiful) là tính từ bổ nghĩa cho "song" chính xác; C (party) đi sau giới từ vị trí "at the" hợp lý; D (night) tạo cụm trạng từ quá khứ chỉ thời gian chuẩn. <br>Đáp án chọn A (singed) là sai vì "sing" là động từ bất quy tắc có dạng quá khứ ở cột 2 là "sang". Sửa lỗi: "singed" → "sang".', trans: 'Họ đã hát một bài hát đẹp tại bữa tiệc tối qua.' },
+                'tl-13': { reason: 'Xét các phương án khác: B (meeting) là danh từ đứng sau mạo từ "a" làm tân ngữ đúng; C (office) đi kèm "in the" chỉ nơi chốn thích hợp; D (yesterday) chỉ trạng từ chỉ thời gian hợp lệ. <br>Đáp án chọn A (haved) là sai vì động từ "have" ở quá khứ đơn biến đổi bất quy tắc thành dạng cột 2 là "had". Sửa lỗi: "haved" → "had".', trans: 'Chúng tôi đã có một cuộc họp trong văn phòng ngày hôm qua.' },
+                'tl-14': { reason: 'Xét các phương án khác: B (airport) đi sau giới từ chuyển động "to the" hợp lý; C (pick up) dạng nguyên thể sau "to" biểu thị mục đích chính xác; D (friend) làm tân ngữ cho cụm từ đúng nghĩa. <br>Đáp án chọn A (drived) là sai vì "drive" là động từ bất quy tắc đổi sang cột 2 quá khứ đơn phải là "drove". Sửa lỗi: "drived" → "drove".', trans: 'Cô ấy đã lái xe đến sân bay để đón bạn.' },
+                'tl-15': { reason: 'Xét các phương án khác: B (bike) là danh từ đơn số ít đúng ngữ pháp; C (park) chỉ địa điểm sau "in the" chính xác; D (two days ago) trạng từ chỉ mốc quá khứ rõ ràng. <br>Đáp án chọn A (ride) là sai vì mốc thời gian "two days ago" (hai ngày trước) bắt buộc động từ chính phải chia quá khứ đơn, dạng bất quy tắc của "ride" là "rode". Sửa lỗi: "ride" → "rode".', trans: 'Anh ấy đã đạp xe trong công viên hai ngày trước.' },
+                'tl-16': { reason: 'Xét các phương án khác: A (worker) là chủ từ số ít xác định chuẩn; C (machine) là danh từ làm tân ngữ thích hợp; D (factory) chỉ nơi chốn sau "in the" hoàn hảo. <br>Đáp án chọn B (fixt) là sai vì "fix" là động từ có quy tắc, chỉ cần thêm đuôi "-ed" thông thường để thành "fixed" chứ không viết là "fixt". Sửa lỗi: "fixt" → "fixed".', trans: 'Người công nhân đã sửa chữa máy móc trong nhà máy.' },
+                'tl-17': { reason: 'Xét các phương án khác: B (beautiful) bổ ngữ cho "painting" đúng vị trí; C (wall) đi kèm giới từ "on the" chỉ vị trí chuẩn xác; D (yesterday) là dấu hiệu quá khứ đơn. <br>Đáp án chọn A (see) là sai vì thời gian "yesterday" (hôm qua) bắt buộc động từ phải chia thì quá khứ đơn, động từ "see" bất quy tắc cột 2 chuyển thành "saw". Sửa lỗi: "see" → "saw".', trans: 'Tôi đã nhìn thấy một bức tranh đẹp trên tường ngày hôm qua.' },
+                'tl-18': { reason: 'Xét các phương án khác: B (floor) là danh từ tân ngữ đi kèm mạo từ "the" đúng; C (bedroom) đi sau tính từ sở hữu "her" chính xác; D (this morning) là trạng từ thời gian quá khứ gần hợp lý. <br>Đáp án chọn A (sweeped) là sai vì "sweep" (quét nhà) là động từ bất quy tắc có dạng quá khứ ở cột 2 là "swept". Sửa lỗi: "sweeped" → "swept".', trans: 'Cô ấy đã quét sàn phòng ngủ sáng nay.' },
+                'tl-19': { reason: 'Xét các phương án khác: B (meal) làm tân ngữ cho động từ thích hợp; C (counter) chỉ địa điểm thanh toán đi kèm "at the" đúng; D (yesterday) trạng từ quá khứ chuẩn chỉnh. <br>Đáp án chọn A (payed) là sai vì "pay" biến đổi bất quy tắc thành "paid" ở quá khứ đơn, không viết là "payed". Sửa lỗi: "payed" → "paid".', trans: 'Họ đã thanh toán cho bữa ăn tại quầy ngày hôm qua.' },
+                'tl-20': { reason: 'Xét các phương án khác: A (dog) là danh từ số ít xác định đúng; C (bench) chỉ địa điểm phù hợp; D (garden) chỉ vị trí trong cụm giới từ "in the garden" chính xác. <br>Đáp án chọn B (lied) là sai vì "lied" là dạng quá khứ của động từ "lie" khi mang nghĩa "nói dối". Trong ngữ cảnh chú chó nằm trên ghế, ta phải sử dụng quá khứ đơn của động từ "lie" (nằm) là "lay". Sửa lỗi: "lied" → "lay".', trans: 'Con chó đã nằm trên ghế đá trong vườn.' },
+                'tl-21': { reason: 'Xét các phương án khác: B (ball) là danh từ tân ngữ chỉ vật đúng; C (game) đi sau giới từ "during the" hợp nghĩa; D (yesterday) trạng từ chỉ thời gian quá khứ. <br>Đáp án chọn A (catch) là sai vì "yesterday" chỉ thời gian quá khứ đơn nên động từ hành động "catch" phải chuyển thành dạng cột 2 bất quy tắc là "caught". Sửa lỗi: "catch" → "caught".', trans: 'Anh ấy đã bắt được quả bóng trong suốt trận đấu ngày hôm qua.' },
+                'tl-22': { reason: 'Xét các phương án khác: B (coat) danh từ chỉ vật làm tân ngữ đúng; C (hook) đi sau giới từ chỉ vị trí "on the" hợp lý; D (last night) cụm từ chỉ thời gian quá khứ chuẩn xác. <br>Đáp án chọn A (hang) là sai vì mốc thời gian là "last night" (tối qua) đòi hỏi động từ "hang" phải chia quá khứ đơn cột 2 bất quy tắc là "hung". Sửa lỗi: "hang" → "hung".', trans: 'Cô ấy đã treo chiếc áo khoác lên móc tối qua.' },
+                'tl-23': { reason: 'Xét các phương án khác: B (water) là danh từ không đếm được làm tân ngữ trực tiếp đúng; C (glass) chỉ vật đi sau cụm từ vị trí "from the" hợp lý; D (yesterday) trạng từ chỉ thời gian quá khứ đơn chính xác. <br>Đáp án chọn A (drinked) là sai vì động từ "drink" biến đổi bất quy tắc quá khứ cột 2 thành "drank". Sửa lỗi: "drinked" → "drank".', trans: 'Chúng tôi đã uống nước từ cốc ngày hôm qua.' },
+                'tl-24': { reason: 'Xét các phương án khác: B (report) là danh từ bổ ngữ trực tiếp đúng; C (manager) đi sau giới từ chỉ đối tượng "for the" hợp lệ; D (last week) trạng ngữ quá khứ đơn. <br>Đáp án chọn A (writed) là sai vì động từ "write" biến đổi bất quy tắc ở dạng quá khứ cột 2 là "wrote". Sửa lỗi: "writed" → "wrote".', trans: 'Anh ấy đã viết một báo cáo cho người quản lý vào tuần trước.' },
+                'tl-25': { reason: 'Xét các phương án khác: B (key) là danh từ bổ ngữ chỉ vật đúng; C (office) cụm chỉ vị trí sau giới từ "to the" hợp lý; D (yesterday) trạng từ quá khứ đơn hợp lệ. <br>Đáp án chọn A (give) là sai vì thời gian xảy ra hôm qua "yesterday" nên động từ "give" phải chia dạng quá khứ đơn cột 2 bất quy tắc là "gave". Sửa lỗi: "give" → "gave".', trans: 'Họ đã đưa cho tôi chìa khóa văn phòng ngày hôm qua.' },
+                'tl-26': { reason: 'Xét các phương án khác: A (team) là chủ từ tập hợp số ít đúng; C (system) danh từ làm tân ngữ chỉ vật đúng; D (last year) mốc trạng từ thời gian quá khứ đơn. <br>Đáp án chọn B (builded) là sai vì "build" (xây dựng) là động từ bất quy tắc, quá khứ cột 2 chuyển đổi thành "built". Sửa lỗi: "builded" → "built".', trans: 'Nhóm đã xây dựng một hệ thống mới vào năm ngoái.' },
+                'tl-27': { reason: 'Xét các phương án khác: B (document) danh từ tân ngữ chỉ vật phù hợp; C (safe) đóng vai trò tính từ bổ nghĩa cho "place" hợp nghĩa; D (place) danh từ chỉ vị trí đi kèm giới từ "in a" đúng ngữ cảnh. <br>Đáp án chọn A (keeped) là sai vì "keep" là động từ bất quy tắc có dạng cột 2 quá khứ là "kept". Sửa lỗi: "keeped" → "kept".', trans: 'Cô ấy đã giữ tài liệu ở một nơi an toàn.' },
+                'tl-28': { reason: 'Xét các phương án khác: B (plan) danh từ làm bổ ngữ đứng sau giới từ "about the" hợp lý; C (project) danh từ đi sau "for the" hợp ngữ nghĩa; D (all day) trạng từ bổ sung tần suất kéo dài đúng nghĩa. <br>Đáp án chọn A (thinked) là sai vì "think" là động từ bất quy tắc, dạng biến đổi cột 2 là "thought". Sửa lỗi: "thinked" → "thought".', trans: 'Tôi đã suy nghĩ về kế hoạch cho dự án cả ngày.' },
+                'tl-29': { reason: 'Xét các phương án khác: B (doorway) danh từ chỉ vị trí đứng sau giới từ "near the" đúng; C (building) bổ trợ vị trí sau mạo từ xác định thích hợp; D (yesterday) trạng từ chỉ thời gian quá khứ đơn đúng quy cách. <br>Đáp án chọn A (standed) là sai vì động từ "stand" ở quá khứ đơn biến đổi bất quy tắc thành "stood". Sửa lỗi: "standed" → "stood".', trans: 'Anh ấy đã đứng gần ngưỡng cửa tòa nhà ngày hôm qua.' },
+                'tl-30': { reason: 'Xét các phương án khác: B (shoes) danh từ làm tân ngữ trực tiếp số nhiều chính xác; C (entering) dạng V-ing đứng sau giới từ thời gian "before" đúng cấu trúc; D (room) danh từ bổ trợ nơi chốn đúng nghĩa. <br>Đáp án chọn A (take) là sai vì đây là câu kể lại chuỗi hành động trong quá khứ (khi đi kèm ngữ cảnh "entering"), động từ "take" phải chia thì quá khứ đơn là "took". Sửa lỗi: "take" → "took".', trans: 'Cô ấy đã cởi giày trước khi bước vào phòng.' },
+                'tl-31': { reason: 'Xét các phương án khác: A (did not) là cấu trúc phủ định quá khứ đúng; C (lesson) danh từ tân ngữ phù hợp; D (yesterday) trạng ngữ thời gian quá khứ đơn chính xác. <br>Đáp án chọn B (understood) là sai vì sau trợ động từ phủ định "did not" ta phải sử dụng động từ ở dạng nguyên thể nguyên bản không chia. Sửa lỗi: "understood" → "understand".', trans: 'Họ đã không hiểu bài học ngày hôm qua.' },
+                'tl-32': { reason: 'Xét các phương án khác: A (was) đi với chủ từ "He" là động từ tobe số ít quá khứ phù hợp; C (garden) chỉ địa điểm trong cụm giới từ chỉ vị trí "in the" đúng; D (rained) là động từ quá khứ đơn có quy tắc đi sau liên từ "when" chỉ hành động xen vào chính xác. <br>Đáp án chọn B (work) là sai vì động từ hành động "work" không thể đứng trực tiếp dạng nguyên thể sau tobe "was" ở quá khứ. Ngữ cảnh này là hành động đang diễn ra trong quá khứ thì có hành động khác xen vào (was working... when it rained). Sửa lỗi: "work" → "working".', trans: 'Anh ấy đang làm việc trong vườn thì trời mưa.' },
+                'tl-33': { reason: 'Xét các phương án khác: B (at) giới từ chỉ vị trí chính xác đứng trước địa danh; C (bank) danh từ nơi chốn cụ thể đúng; D (last Monday) cụm từ chỉ thời gian quá khứ đơn hoàn chỉnh. <br>Đáp án chọn A (Was) là sai vì chủ ngữ trong câu nghi vấn là "they" (số nhiều), động từ tobe ở quá khứ đơn bắt buộc phải chia là "Were". Sửa lỗi: "Was" → "Were".', trans: 'Họ đã ở ngân hàng vào thứ Hai tuần trước phải không?' },
+                'tl-34': { reason: 'Xét các phương án khác: A (teacher) danh từ chủ từ xác định đúng; C (lesson) danh từ tân ngữ thích hợp sau tính từ "new" bổ trợ; D (yesterday) trạng từ chỉ mốc thời gian quá khứ đơn. <br>Đáp án chọn B (teached) là sai vì "teach" là động từ bất quy tắc, quá khứ của nó dạng cột 2 biến đổi thành "taught". Sửa lỗi: "teached" → "taught".', trans: 'Giáo viên đã dạy một bài học mới ngày hôm qua.' },
+                'tl-35': { reason: 'Xét các phương án khác: A (waiter) là danh từ chủ từ chỉ người đúng; C (table) danh từ chỉ vật đi kèm giới từ "on the" hợp vị trí; D (yesterday) là trạng từ quá khứ đơn cụ thể. <br>Đáp án chọn B (spill) là sai vì hành động xảy ra hôm qua "yesterday" nên động từ "spill" phải được chia quá khứ đơn (động từ này có cả dạng có quy tắc lẫn bất quy tắc là "spilled" hoặc "spilt" chứ không thể giữ nguyên thể "spill" sau chủ ngữ số ít). Sửa lỗi: "spill" → "spilled".', trans: 'Người phục vụ đã làm đổ nước lên bàn ngày hôm qua.' }
+            }
+        };
+
+        const escapeHtml = (unsafe) => {
+            return (unsafe || '').replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#039;");
+        };
+
+        function renderExplanation(category, questionId, userAnswer, isCorrect) {
+            if (!window.isSubmitted) return '';
+            const data = window.EXPLANATIONS[category][questionId];
+            if (!data) return '';
+
+            let headerStatus = '';
+            let boxClass = '';
+            let titleClass = '';
+
+            if (userAnswer === undefined || userAnswer === null || userAnswer.toString().trim() === '') {
+                headerStatus = `<p class="text-red-600 font-bold mb-3 flex items-center"><svg class="w-5 h-5 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg> Bạn chưa làm câu này. (Tính là sai)</p>`;
+                boxClass = 'bg-red-50 border-red-200';
+                titleClass = 'text-red-800';
+            } else if (!isCorrect) {
+                 headerStatus = `<p class="text-red-600 font-bold mb-3 flex items-center"><svg class="w-5 h-5 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg> Đáp án bạn chọn chưa chính xác.</p>`;
+                 boxClass = 'bg-red-50 border-red-200';
+                 titleClass = 'text-red-800';
+            } else {
+                 headerStatus = `<p class="text-green-600 font-bold mb-3 flex items-center"><svg class="w-5 h-5 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> Bạn đã làm đúng câu này!</p>`;
+                 boxClass = 'bg-green-50 border-green-200';
+                 titleClass = 'text-green-800';
+            }
+
+            let correctAnswerDisplay = '';
+            if(category === 'grammar-mcq' || category === 'tim-loi') {
+                 correctAnswerDisplay = `<p class="font-bold text-green-700 mt-2 text-[16px]">⇒ Đáp án đúng: ${window.ANSWERS[category][questionId]}</p>`;
+            } else {
+                 correctAnswerDisplay = `<p class="font-bold text-green-700 mt-2 text-[16px]">⇒ Đáp án đúng: ${window.ANSWERS[category][questionId].split('|')[0]}</p>`;
+            }
+
+            return `
+            <div class="mt-5 p-5 ${boxClass} border rounded-xl text-[15px] animate-fade-in text-gray-800 shadow-sm w-full">
+                ${headerStatus}
+                <div class="flex items-center ${titleClass} font-bold mb-3">
+                    <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    Giải thích chi tiết:
+                </div>
+                <div class="ml-7 space-y-2.5 leading-relaxed text-left">
+                    <p class="text-gray-700 font-normal">${data.reason}</p>
+                    <p class="text-gray-600 italic">Dịch: ${data.trans}</p>
+                    ${correctAnswerDisplay}
+                </div>
+            </div>
+            `;
+        }
+
+        const STORAGE_KEY = 'vstep_app_data_v5';
+        
+        // Thống kê & phục hồi trạng thái tự động lưu
+        function loadSavedState() {
+            const saved = localStorage.getItem(STORAGE_KEY);
+            const defaultState = { 
+                inputs: {}, 
+                radios: {}, 
+                checkboxes: {}, 
+                isSubmitted: false,
+                activeTabId: 'grammar',
+                splitRatio: 50,
+                grammarView: 'rules'
+            };
+            if (!saved) return defaultState;
+            try {
+                const parsed = JSON.parse(saved);
+                return Object.assign({}, defaultState, parsed);
+            } catch(e) {
+                return defaultState;
+            }
+        }
+
+        let saveTimeoutId = null;
+        function triggerSaveFeedback() {
+            const statusEl = document.getElementById('autosave-status');
+            if (!statusEl) return;
+            
+            // Hiển thị trạng thái đang đồng bộ
+            statusEl.innerHTML = `
+                <svg class="w-4 h-4 mr-1 text-orange-500 animate-spin" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+                </svg>
+                Đang lưu...
+            `;
+            statusEl.className = "flex items-center text-xs text-orange-600 font-semibold bg-orange-50 px-3 py-1.5 rounded-full border border-orange-200 transition-all duration-300";
+            
+            if (saveTimeoutId) clearTimeout(saveTimeoutId);
+            
+            // Trả về trạng thái đã lưu sau khi rảnh tay gõ
+            saveTimeoutId = setTimeout(() => {
+                const statusEl2 = document.getElementById('autosave-status');
+                if (statusEl2) {
+                    statusEl2.innerHTML = `
+                        <svg class="w-4 h-4 mr-1 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                        Đã lưu tự động
+                    `;
+                    statusEl2.className = "flex items-center text-xs text-green-600 font-semibold bg-green-50 px-3 py-1.5 rounded-full border border-green-200 transition-all duration-300";
+                }
+            }, 800);
+        }
+
+        function saveCurrentState() {
+            window.appState.activeTabId = activeTabId;
+            window.appState.splitRatio = splitRatio;
+            window.appState.grammarView = window.grammarView;
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(window.appState));
+            triggerSaveFeedback();
+        }
+
+        window.appState = loadSavedState();
+        window.isSubmitted = window.appState.isSubmitted || false;
+        let activeTabId = window.appState.activeTabId || 'grammar';
+        let splitRatio = window.appState.splitRatio || 50;
+        window.grammarView = window.appState.grammarView || 'rules';
+
+        // ----------------------------------------------------------------------
+        // DÁN WEB APP URL CỦA GOOGLE SCRIPT VÀO ĐÂY:
+        const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxIm_Ei5tyKupg_iZYo_-EvRmwtS6fyl_H3nzWDSpsLRESRhTcgvf23n6HP4AINQqI/exec'; 
+        // ----------------------------------------------------------------------
+
+        // Kiểm tra xem có phải đang click từ link email để XEM LẠI BÀI không
+        const urlParams = new URLSearchParams(window.location.search);
+        const encodedData = urlParams.get('data');
+        if (encodedData) {
+            try {
+                // Giải mã dữ liệu từ link email
+                const decodedData = JSON.parse(decodeURIComponent(escape(atob(encodedData))));
+                window.appState = decodedData;
+                window.isSubmitted = true;
+                
+                // Vô hiệu hóa việc tự động lưu đè lên máy của thầy giáo
+                window.saveCurrentState = function() {}; 
+                
+                // Đổi giao diện báo hiệu chế độ xem
+                setTimeout(() => {
+                    const headerSub = document.getElementById('header-subtitle');
+                    if (headerSub) headerSub.innerHTML = `<span class="bg-white text-[#c2410c] px-2 py-0.5 rounded font-bold mr-2">CHẾ ĐỘ XEM LẠI BÀI</span> Học viên: ${decodedData.inputs['student-name'] || 'Không tên'}`;
+                }, 100);
+            } catch (e) {
+                console.error("Lỗi giải mã:", e);
+                alert("Đường dẫn xem lại bài bị lỗi hoặc không hợp lệ.");
+            }
+        }
+
+        // Lắng nghe và lưu tiến trình lập tức khi gõ chữ
+        document.addEventListener('input', (e) => { 
+            if (e.target.id && !window.isSubmitted) { 
+                window.appState.inputs[e.target.id] = e.target.value; 
+                saveCurrentState(); 
+            } 
+        });
+
+        // Lắng nghe và lưu tiến trình lập tức khi chọn đáp án trắc nghiệm/tìm lỗi sai
+        document.addEventListener('change', (e) => { 
+            if (e.target.type === 'radio' && e.target.name && !window.isSubmitted) { 
+                window.appState.radios[e.target.name] = e.target.value; 
+                saveCurrentState(); 
+                renderApp(); 
+            } 
+        });
+
+        function restoreState() {
+            const nameInput = document.getElementById('student-name');
+            if(nameInput) {
+                if(window.appState.inputs['student-name']) {
+                    nameInput.value = window.appState.inputs['student-name'];
+                }
+                if (window.isSubmitted) {
+                    nameInput.disabled = true;
+                } else {
+                    nameInput.disabled = false;
+                }
+            }
+            for (const [id, value] of Object.entries(window.appState.inputs)) { 
+                const el = document.getElementById(id); 
+                if (el && el.id !== 'student-name') el.value = value; 
+            }
+        }
+
+        function updateFooter() {
+            const btn = document.getElementById('submit-btn');
+            if (btn && window.isSubmitted) {
+                btn.innerHTML = `
+                    <span class="mr-2">${window.appState.scoreText || "ĐÃ NỘP BÀI"}</span> 
+                    <span class="text-white/90 font-medium border-l border-white/40 pl-3 ml-1 flex items-center hover:text-white transition-colors" title="Làm lại từ đầu">
+                        LÀM LẠI 
+                        <svg class="ml-1.5 w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg>
+                    </span>`;
+                btn.className = "bg-green-600 hover:bg-green-700 text-white font-bold text-[15px] px-6 py-2.5 rounded-md shadow-md cursor-pointer flex items-center transition-colors";
+                btn.disabled = false;
+                btn.onclick = window.resetWork;
+            } else if (btn) {
+                btn.textContent = "NỘP TOÀN BỘ BÀI LÀM";
+                btn.className = "bg-[#ea580c] hover:bg-[#c2410c] text-white font-bold text-[14px] px-8 py-2.5 rounded-md shadow-md transition-colors uppercase tracking-wide";
+                btn.disabled = false;
+                btn.onclick = window.submitAllWork;
+            }
+        }
+
+        window.resetWork = function() {
+            if (confirm("Bạn có chắc chắn muốn xóa toàn bộ kết quả để làm lại từ đầu?")) {
+                window.appState = { 
+                    inputs: {}, 
+                    radios: {}, 
+                    checkboxes: {}, 
+                    isSubmitted: false,
+                    activeTabId: 'grammar',
+                    splitRatio: 50,
+                    grammarView: 'rules'
+                };
+                window.isSubmitted = false;
+                activeTabId = 'grammar';
+                splitRatio = 50;
+                window.grammarView = 'rules';
+                saveCurrentState();
+                
+                // Nếu đang ở chế độ xem lại, xóa param data trên URL để về mode thường
+                if (window.location.search.includes('data=')) {
+                    window.history.pushState({}, document.title, window.location.pathname);
+                }
+                
+                renderApp();
+            }
+        };
+
+        window.submitAllWork = function() {
+            if (window.isSubmitted) return; 
+            
+            const studentNameInput = document.getElementById('student-name');
+            const studentName = studentNameInput ? studentNameInput.value.trim() : '';
+            if (!studentName) {
+                alert("Vui lòng nhập Họ và Tên của bạn trước khi nộp bài!");
+                if(studentNameInput) studentNameInput.focus();
+                return;
+            }
+
+            const btn = document.getElementById('submit-btn');
+            const originalBtnText = btn.innerHTML;
+            btn.innerHTML = 'ĐANG GỬI BÀI... <svg class="animate-spin ml-2 h-4 w-4 text-white inline" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>';
+            btn.disabled = true;
+
+            let total = 0, correct = 0;
+            
+            for (const [q, a] of Object.entries(window.ANSWERS['grammar-mcq'])) { total++; if (window.appState.radios[q] === a) correct++; }
+            for (const [q, a] of Object.entries(window.ANSWERS['tim-loi'])) { total++; if (window.appState.radios[q] === a) correct++; }
+            ['hoan-thanh', 'chia-thi'].forEach(cat => {
+                for (const [q, a] of Object.entries(window.ANSWERS[cat])) {
+                    total++;
+                    const user = (window.appState.inputs[q] || '').trim().toLowerCase().replace(/\s+/g, ' ');
+                    if (a.split('|').some(ans => user === ans.toLowerCase())) correct++;
+                }
+            });
+
+            const scoreText = `ĐIỂM: ${((correct/total)*10).toFixed(1)}/10 (${correct}/${total})`;
+            window.appState.scoreText = scoreText;
+            window.appState.inputs['student-name'] = studentName;
+
+            // Mã hóa toàn bộ dữ liệu appState để nhúng vào URL
+            const dataString = btoa(unescape(encodeURIComponent(JSON.stringify(window.appState))));
+
+            if (SCRIPT_URL === 'VÀO_ĐÂY_DÁN_LINK_GOOGLE_SCRIPT_CỦA_BẠN') {
+                alert("Bạn chưa dán link SCRIPT_URL trong code. Chấm điểm thành công nhưng không gửi được Email.");
+                window.isSubmitted = true;
+                window.appState.isSubmitted = true;
+                saveCurrentState(); 
+                renderApp(); 
+                return;
+            }
+
+            // Gửi dữ liệu về Google Apps Script
+            fetch(SCRIPT_URL, {
+                method: 'POST',
+                mode: 'no-cors', // Sử dụng no-cors để tránh lỗi cross-origin
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    studentName: studentName,
+                    score: scoreText,
+                    data: dataString
+                })
+            })
+            .then(() => {
+                window.isSubmitted = true;
+                window.appState.isSubmitted = true;
+                saveCurrentState(); 
+                renderApp(); 
+                alert("Nộp bài thành công! Kết quả đã được gửi cho giáo viên.");
+            })
+            .catch((error) => {
+                console.error('Lỗi khi gửi:', error);
+                alert("Có lỗi xảy ra khi gửi bài. Vui lòng kiểm tra lại mạng.");
+                btn.innerHTML = originalBtnText;
+                btn.disabled = false;
+            });
+        };
+
+        const tabsContainer = document.getElementById('tabs-container');
+        const headerTitle = document.getElementById('header-title');
+        const headerSubtitle = document.getElementById('header-subtitle');
+        const leftPanel = document.getElementById('left-panel');
+        const rightPanel = document.getElementById('right-panel');
+        const resizer = document.getElementById('resizer');
+        const mainContainer = document.getElementById('main-container');
+
+        const TABS_DATA = [
+            {
+                id: 'grammar', label: 'Ngữ pháp', title: 'GRAMMAR', subtitle: 'THE PAST SIMPLE TENSE',
+                leftContentFn: () => {
+                    const irregularVerbs = [
+                        {v1: 'wear', v2: 'wore', v3: 'worn', meaning: 'mặc'},
+                        {v1: 'read', v2: 'read', v3: 'read', meaning: 'đọc'},
+                        {v1: 'sleep', v2: 'slept', v3: 'slept', meaning: 'ngủ'},
+                        {v1: 'sing', v2: 'sang', v3: 'sung', meaning: 'hát'},
+                        {v1: 'have', v2: 'had', v3: 'had', meaning: 'có'},
+                        {v1: 'drive', v2: 'drove', v3: 'driven', meaning: 'lái xe 4 bánh'},
+                        {v1: 'ride', v2: 'rode', v3: 'ridden', meaning: 'lái xe 2 bánh / cưỡi'},
+                        {v1: 'put', v2: 'put', v3: 'put', meaning: 'đặt, để'},
+                        {v1: 'pay', v2: 'paid', v3: 'paid', meaning: 'thanh toán'},
+                        {v1: 'write', v2: 'wrote', v3: 'written', meaning: 'viết'},
+                        {v1: 'drink', v2: 'drank', v3: 'drunk', meaning: 'uống'},
+                        {v1: 'catch', v2: 'caught', v3: 'caught', meaning: 'bắt được / chụp được'},
+                        {v1: 'hold', v2: 'held', v3: 'held', meaning: 'cầm, giữ, nắm'},
+                        {v1: 'take off', v2: 'took off', v3: 'taken off', meaning: 'cởi ra (quần áo)'},
+                        {v1: 'think', v2: 'thought', v3: 'thought', meaning: 'nghĩ'},
+                        {v1: 'see', v2: 'saw', v3: 'seen', meaning: 'thấy'},
+                        {v1: 'keep', v2: 'kept', v3: 'kept', meaning: 'giữ'},
+                        {v1: 'give', v2: 'gave', v3: 'given', meaning: 'đưa'},
+                        {v1: 'stand', v2: 'stood', v3: 'stood', meaning: 'đứng'},
+                        {v1: 'spill', v2: 'spilled/spilt', v3: 'spilled/spilt', meaning: 'làm đổ / làm tràn'},
+                        {v1: 'hang', v2: 'hung', v3: 'hung', meaning: 'treo lên'},
+                        {v1: 'lay out', v2: 'laid out', v3: 'laid out', meaning: 'bày ra'},
+                        {v1: 'learn', v2: 'learned/learnt', v3: 'learned/learnt', meaning: 'học'},
+                        {v1: 'sweep', v2: 'swept', v3: 'swept', meaning: 'quét nhà'},
+                        {v1: 'hold on to', v2: 'held on to', v3: 'held on to', meaning: 'nắm chặt'},
+                        {v1: 'put away', v2: 'put away', v3: 'put away', meaning: 'cất đi'}
+                    ];
+
+                    const verbsHtml = irregularVerbs.map((v, i) => `
+                        <tr class="${i % 2 === 0 ? 'bg-white' : 'bg-[#f9fafb]'} hover:bg-orange-50 transition-colors">
+                            <td class="p-3 border border-gray-200 font-bold text-[#5850ec] text-center">${v.v1}</td>
+                            <td class="p-3 border border-gray-200 font-bold text-[#c2410c] text-center">${v.v2}</td>
+                            <td class="p-3 border border-gray-200 font-bold text-[#15803d] text-center">${v.v3}</td>
+                            <td class="p-3 border border-gray-200 text-center">${v.meaning}</td>
+                        </tr>
+                    `).join('');
+
+                    const switchHtml = `
+                    <div class="flex items-center justify-between mb-6 bg-gray-100 p-1.5 rounded-xl border border-gray-200 shadow-inner">
+                        <button onclick="window.grammarView='rules'; saveCurrentState(); renderApp()" class="${window.grammarView === 'rules' ? 'bg-white shadow-sm text-[#5850ec] font-bold ring-1 ring-gray-200' : 'text-gray-500 hover:text-gray-700'} flex-1 py-2 text-[15px] rounded-lg transition-all">Kiến thức trọng tâm</button>
+                        <button onclick="window.grammarView='verbs'; saveCurrentState(); renderApp()" class="${window.grammarView === 'verbs' ? 'bg-white shadow-sm text-[#c2410c] font-bold ring-1 ring-gray-200' : 'text-gray-500 hover:text-gray-700'} flex-1 py-2 text-[15px] rounded-lg transition-all">Bảng động từ</button>
+                    </div>`;
+
+                    const rulesHtml = `
+                    <h2 class="text-[20px] font-bold text-gray-900 mb-5 uppercase animate-fade-in">GRAMMAR: THE PAST SIMPLE TENSE</h2>
+                    <div class="animate-fade-in space-y-8">
+                        
+                        <!-- BẢNG CẤU TRÚC -->
+                        <div class="overflow-hidden border border-gray-200 rounded-lg shadow-sm">
+                            <table class="w-full text-left border-collapse text-[15px]">
+                                <thead>
+                                    <tr class="bg-[#6b64f3] text-white">
+                                        <th class="p-4 font-semibold text-center border-r border-[#837df5] w-1/5 uppercase">THỂ</th>
+                                        <th class="p-4 font-semibold text-center border-r border-[#837df5] w-2/5 uppercase">CẤU TRÚC (ĐỘNG TỪ THƯỜNG)</th>
+                                        <th class="p-4 font-semibold text-center w-2/5 uppercase">VÍ DỤ</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="bg-white text-gray-800">
+                                    <tr class="border-b border-gray-200">
+                                        <td class="p-4 text-center font-bold text-[#5850ec] border-r border-gray-200">Khẳng định</td>
+                                        <td class="p-4 border-r border-gray-200 font-bold">S + V2/ed</td>
+                                        <td class="p-4">He played football yesterday.<br>She went to the zoo last week.</td>
+                                    </tr>
+                                    <tr class="border-b border-gray-200">
+                                        <td class="p-4 text-center font-bold text-[#5850ec] border-r border-gray-200">Phủ định</td>
+                                        <td class="p-4 border-r border-gray-200 font-bold">S + did not (didn't) + V(nguyên thể)</td>
+                                        <td class="p-4">I didn't go to school.</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-4 text-center font-bold text-[#5850ec] border-r border-gray-200">Nghi vấn<br>(Yes/No)</td>
+                                        <td class="p-4 border-r border-gray-200 font-bold leading-relaxed">Did + S + V(nguyên thể)?<br>• Yes, S + did.<br>• No, S + didn't.</td>
+                                        <td class="p-4 leading-relaxed">A: Did you visit Hanoi?<br>B: Yes, I did. / No, I didn't.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <!-- DẤU HIỆU NHẬN BIẾT -->
+                        <div>
+                            <h3 class="text-[18px] font-bold text-gray-900 mb-4 flex items-center"><span class="w-[6px] h-6 bg-[#d97706] mr-3 rounded-sm"></span>Dấu hiệu nhận biết:</h3>
+                            <ul class="space-y-4 text-[16px] text-gray-800 ml-5">
+                                <li><span class="text-[#b45309] font-bold">• Yesterday:</span> hôm qua (yesterday morning, yesterday afternoon...)</li>
+                                <li><span class="text-[#b45309] font-bold">• Last + thời gian:</span> tối qua/ tuần trước/ năm ngoái... (last night, last week, last year...)</li>
+                                <li><span class="text-[#b45309] font-bold">• Thời gian + ago:</span> ...trước đây (2 days ago, 5 weeks ago, 3 years ago...)</li>
+                                <li><span class="text-[#b45309] font-bold">• In + năm trong quá khứ:</span> vào năm... (in 1999, in 2010...)</li>
+                            </ul>
+                        </div>
+
+                        <!-- NOTE BOX -->
+                        <div class="bg-[#fefcf8] border border-[#f3e8d6] rounded-2xl p-6 sm:p-8 shadow-sm text-[15px] text-gray-800">
+                            <h3 class="text-[#991b1b] font-bold text-[18px] tracking-wide mb-5">NOTE:</h3>
+                            
+                            <div class="mb-6">
+                                <p class="font-bold underline mb-3">1) Phân biệt Động từ TO BE và Động từ THƯỜNG:</p>
+                                <ul class="space-y-3 ml-6">
+                                    <li><span class="text-[#b45309] font-bold mr-1">•</span> <span class="text-[#c2410c] font-bold">TO BE:</span> S(số ít) + <b>was</b> | S(số nhiều) + <b>were</b>. Không mượn trợ động từ "did". Phủ định thêm "not" (wasn't/weren't).</li>
+                                    <li><span class="text-[#b45309] font-bold mr-1">•</span> <span class="text-[#c2410c] font-bold">ĐỘNG TỪ THƯỜNG:</span> Dùng chung trợ động từ <b>"did"</b> cho TẤT CẢ các ngôi ở câu Phủ định và Nghi vấn. Khi mượn "did", động từ phải ở dạng nguyên thể (Vo).</li>
+                                </ul>
+                            </div>
+
+                            <div class="mb-6">
+                                <p class="font-bold underline mb-3">2) Động từ thường ở thể Khẳng định (V2/ed):</p>
+                                <ul class="space-y-3 ml-6">
+                                    <li><span class="text-[#b45309] mr-1">→</span> <b>Có quy tắc (Regular):</b> Thêm "-ed" (Ex: play → played).</li>
+                                    <li><span class="text-[#b45309] mr-1">→</span> <b>Bất quy tắc (Irregular):</b> Thuộc lòng cột 2 (Ex: go → went, have → had).</li>
+                                </ul>
+                            </div>
+
+                            <div>
+                                <p class="font-bold underline mb-3">3) Quy tắc thêm đuôi "-ED":</p>
+                                <ul class="space-y-3 ml-6">
+                                    <li><span class="text-[#b45309] font-bold mr-1">•</span> Tận cùng là <b>'e'</b> → Chỉ thêm <b>'d'</b> (Ex: arrive → arrived).</li>
+                                    <li><span class="text-[#b45309] font-bold mr-1">•</span> Tận cùng là <b>'y'</b>: Trước là nguyên âm → thêm <b>'-ed'</b> (play→played). Trước là phụ âm → đổi <b>'y'</b> thành <b>'i'</b> + <b>'-ed'</b> (study→studied).</li>
+                                    <li><span class="text-[#b45309] font-bold mr-1">•</span> Động từ 1 âm tiết, tận cùng là 1 phụ âm, trước là 1 nguyên âm → <b class="text-[#991b1b]">Gấp đôi phụ âm cuối</b> rồi thêm <b>'-ed'</b> (Ex: stop → stopped).</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                    </div>`;
+
+                    const verbsTableHtml = `
+                    <h2 class="text-[20px] font-bold text-gray-900 mb-5 uppercase text-center animate-fade-in">BẢNG ĐỘNG TỪ BẤT QUY TẮC</h2>
+                    <div class="overflow-y-auto max-h-[calc(100vh-280px)] conv-scrollbar border border-gray-200 rounded-lg shadow-sm animate-fade-in">
+                        <table class="w-full text-left border-collapse text-[15px] relative">
+                            <thead class="sticky top-0 shadow-sm z-10"><tr class="bg-[#5850ec] text-white"><th class="p-3 font-semibold text-center uppercase">Hiện tại (V1)</th><th class="p-3 font-semibold text-center uppercase">Quá khứ (V2)</th><th class="p-3 font-semibold text-center uppercase">Phân từ (V3)</th><th class="p-3 font-semibold text-center uppercase">Nghĩa</th></tr></thead>
+                            <tbody class="text-gray-800">${verbsHtml}</tbody>
+                        </table>
+                    </div>`;
+
+                    return `<div class="p-6 bg-white min-h-full flex flex-col">${switchHtml}${window.grammarView === 'rules' ? rulesHtml : verbsTableHtml}</div>`;
+                },
+                rightContentFn: () => {
+                    const mcqQuestions = [
+                        { q: 'He ______ his suit and tie for the presentation yesterday.', o: ['wear', 'wore', 'weared', 'worn'], a: 'B' },
+                        { q: 'The manager ______ a new system in the office last month.', o: ['installed', 'install', 'installs', 'installing'], a: 'A' },
+                        { q: 'They ______ the furniture in the bedroom 2 days ago.', o: ['arrange', 'arranges', 'arranged', 'arrang'], a: 'C' },
+                        { q: 'She ______ the glass on the desk before leaving.', o: ['puts', 'put', 'puted', 'putting'], a: 'B' },
+                        { q: 'The worker ______ the machine when he heard a strange noise.', o: ['stop', 'stopt', 'stoped', 'stopped'], a: 'D' },
+                        { q: 'I ______ a very interesting book about the airport last night.', o: ['read', 'readed', 'reading', 'reads'], a: 'A' },
+                        { q: 'The students ______ football in the park yesterday afternoon.', o: ['play', 'plaied', 'played', 'playing'], a: 'C' },
+                        { q: 'We ______ a movie on the screen last evening.', o: ['watch', 'watched', 'watching', 'watches'], a: 'B' },
+                        { q: 'He ______ hard for the exam last week.', o: ['study', 'studyed', 'studying', 'studied'], a: 'D' },
+                        { q: 'My parents ______ on the bench in the garden.', o: ['slept', 'sleep', 'sleeped', 'sleeping'], a: 'A' },
+                        { q: 'The audience ______ along with the singer at the center.', o: ['sing', 'singed', 'sang', 'sung'], a: 'C' },
+                        { q: 'They ______ a big meal at the restaurant yesterday.', o: ['has', 'had', 'haved', 'have'], a: 'B' },
+                        { q: 'The employee ______ the truck to the warehouse.', o: ['drive', 'drived', 'driven', 'drove'], a: 'D' },
+                        { q: 'She ______ a bicycle to school last year.', o: ['rode', 'ride', 'rided', 'ridden'], a: 'A' },
+                        { q: 'The cashier ______ the broken check-out counter.', o: ['fixes', 'fixing', 'fixed', 'fixt'], a: 'C' },
+                        { q: 'He ______ the heavy box from the floor.', o: ['lift', 'lifted', 'lifting', 'lifts'], a: 'B' },
+                        { q: 'The team ______ the wall in the office white.', o: ['painted', 'paint', 'painting', 'paints'], a: 'A' },
+                        { q: 'I ______ with him on a project last quarter.', o: ['work', 'workt', 'working', 'worked'], a: 'D' },
+                        { q: 'She ______ for the book on the high shelf.', o: ['reach', 'reaches', 'reached', 'reaching'], a: 'C' },
+                        { q: 'We ______ through the window and saw the lake.', o: ['look', 'looked', 'looking', 'looks'], a: 'B' },
+                        { q: 'The cat ______ against the fence.', o: ['lay', 'lie', 'lied', 'lain'], a: 'A' },
+                        { q: 'The customer ______ the items at the counter.', o: ['pay for', 'paid for', 'paying for', 'payed for'], a: 'B' }, 
+                        { q: 'The cleaner ______ the floor yesterday.', o: ['sweep', 'sweeped', 'swept', 'sweeping'], a: 'C' },
+                        { q: 'The candidate ______ to answer all the questions.', o: ['try', 'tried', 'tryed', 'trying'], a: 'B' },
+                        { q: 'He ______ his shoes before the interview.', o: ['polish', 'polishes', 'polishing', 'polished'], a: 'D' },
+                        { q: 'The shop ______ new products last week.', o: ['display', 'displaying', 'displayed', 'displaied'], a: 'C' },
+                        { q: 'She ______ the budget for the project.', o: ['adjust', 'adjusted', 'adjusting', 'adjusts'], a: 'B' },
+                        { q: 'My mother ______ a delicious meal for us.', o: ['cook', 'cooking', 'cooked', 'cooks'], a: 'C' },
+                        { q: 'We ______ to the presentation attentively.', o: ['listen', 'listening', 'listened', 'listens'], a: 'C' },
+                        { q: 'The receptionist ______ a note on the paper.', o: ['write', 'writed', 'written', 'wrote'], a: 'D' },
+                        { q: 'He ______ up the ladder to the roof.', o: ['climb', 'climbing', 'climbed', 'climbs'], a: 'C' },
+                        { q: 'They ______ flowers in the garden yesterday.', o: ['plant', 'planted', 'planting', 'plants'], a: 'B' },
+                        { q: 'The manager ______ the application form.', o: ['sign', 'signed', 'signing', 'signs'], a: 'B' },
+                        { q: 'She ______ water into the sink.', o: ['pour', 'poured', 'pouring', 'pours'], a: 'B' },
+                        { q: 'The boy ______ the ball in the park.', o: ['catch', 'catched', 'caught', 'catching'], a: 'C' }
+                    ];
+
+                    const qHtml = mcqQuestions.map((q, idx) => {
+                        const id = `g-${idx+1}`;
+                        const userAns = window.appState.radios[id];
+                        const isCorrectOpt = window.ANSWERS['grammar-mcq'][id] === userAns;
+                        const opts = [ {k:'A', v:q.o[0]}, {k:'B', v:q.o[1]}, {k:'C', v:q.o[2]}, {k:'D', v:q.o[3]} ];
+                        
+                        const optsHtml = opts.map(opt => {
+                            const isChecked = userAns === opt.k;
+                            const isActuallyCorrect = window.ANSWERS['grammar-mcq'][id] === opt.k;
+                            let bgClass = 'bg-white', borderClass = 'border-gray-200', dotClass = 'border-gray-300', textClass = 'text-gray-700', iconHtml = '', extraClass = '';
+                            
+                            if (window.isSubmitted) {
+                                if (isActuallyCorrect) { 
+                                    bgClass = 'bg-green-50'; 
+                                    borderClass = 'border-green-500 ring-1 ring-green-500'; 
+                                    dotClass = 'bg-green-500 border-green-500'; 
+                                    textClass = 'text-green-800 font-bold'; 
+                                    iconHtml = '<span class="ml-auto text-green-600 font-bold">✓</span>'; 
+                                } else if (isChecked && !isActuallyCorrect) { 
+                                    bgClass = 'bg-red-50'; 
+                                    borderClass = 'border-red-500 ring-1 ring-red-500'; 
+                                    dotClass = 'bg-red-500 border-red-500'; 
+                                    textClass = 'text-red-800 font-bold'; 
+                                    iconHtml = '<span class="ml-auto text-red-600 font-bold">✗</span>'; 
+                                } else { 
+                                    bgClass = 'bg-red-50/20';
+                                    borderClass = 'border-red-200';
+                                    textClass = 'text-red-800/60';
+                                    extraClass = 'cursor-default'; 
+                                }
+                            } else {
+                                if (isChecked) { 
+                                    borderClass = 'border-[#ea580c] ring-1 ring-[#ea580c]'; 
+                                    bgClass = 'bg-orange-50'; 
+                                    dotClass = 'bg-[#ea580c] border-[#ea580c] shadow-[inset_0_0_0_3px_#fff]'; 
+                                }
+                                extraClass = 'cursor-pointer hover:bg-orange-50 hover:border-orange-200';
+                            }
+                            return `<label class="flex items-center p-4 border ${borderClass} rounded-2xl transition-all ${bgClass} ${extraClass} shadow-sm"><input type="radio" name="${id}" value="${opt.k}" ${isChecked ? 'checked' : ''} ${window.isSubmitted ? 'disabled' : ''} class="hidden"><div class="w-5 h-5 rounded-full border-2 ${dotClass} transition-colors mr-3 shrink-0 flex items-center justify-center"></div><span class="text-[16px] ${textClass}">${opt.k}. ${opt.v}</span>${iconHtml}</label>`;
+                        }).join('');
+
+                        return `<div class="bg-white border border-gray-100 rounded-[24px] p-6 shadow-sm mb-8"><h4 class="text-[17px] font-bold text-gray-800 mb-4 flex items-center"><span class="bg-[#fef2e0] text-[#ea580c] px-3 py-1 rounded-lg mr-3 text-sm">Câu ${idx+1}</span>${q.q}</h4><div class="grid grid-cols-1 sm:grid-cols-2 gap-4">${optsHtml}</div>${renderExplanation('grammar-mcq', id, userAns, isCorrectOpt)}</div>`;
+                    }).join('');
+
+                    return `<div class="p-6 bg-gray-50 min-h-full"><div class="mb-6 border-b border-gray-200 pb-3 shrink-0 flex items-center justify-between"><div class="flex items-center text-[#5850ec] font-bold text-[15px] tracking-wide uppercase">PHẦN LÀM BÀI TRẮC NGHIỆM (35 CÂU)</div></div><div class="max-w-3xl mx-auto">${qHtml}</div></div>`;
+                }
+            },
+            {
+                id: 'hoan-thanh', label: 'Hoàn thành đoạn văn', title: 'PARAGRAPH COMPLETION', subtitle: 'FILL IN THE BLANKS',
+                leftContent: `
+                <div class="p-6 bg-white min-h-full">
+                    <div class="border border-orange-100 bg-[#fffbf4] rounded-[24px] p-6 shadow-sm">
+                        <h3 class="text-[18px] font-bold text-gray-900 mb-4">Bài tập Hoàn thành đoạn văn (35 ô trống).</h3>
+                        <p class="text-[#4a5568] text-[16px] leading-relaxed">Chia động từ trong ngoặc ở thì <strong>Quá khứ đơn</strong> và điền vào ô trống để hoàn thành câu chuyện về một ngày làm việc bận rộn tại văn phòng.</p>
+                    </div>
+                </div>`,
+                rightContentFn: () => {
+                    const renderInput = (id, width=100) => {
+                        const val = escapeHtml(window.appState.inputs[id] || '');
+                        const correctVal = window.ANSWERS['hoan-thanh'][id];
+                        let validAnswers = correctVal.split('|');
+                        let isCorrect = validAnswers.some(ans => val.trim().toLowerCase() === ans.toLowerCase());
+                        let displayCorrect = validAnswers[0];
+                        let inputClass = `w-[${width}px] h-[30px] border-b-[2px] outline-none text-center px-1 font-medium align-middle inline-block mx-1 transition-colors text-sm `;
+                        let feedbackHtml = '';
+                        if (window.isSubmitted) {
+                            if (isCorrect) inputClass += 'bg-green-50 border-green-500 text-green-700 font-bold';
+                            else {
+                                inputClass += 'bg-red-50 border-red-500 text-red-700 line-through';
+                                feedbackHtml = `<span class="text-green-600 font-bold text-[14px] mx-1 border-b-[2px] border-green-500 px-1 leading-[30px] inline-block align-middle">${displayCorrect}</span>`;
+                            }
+                        } else inputClass += 'bg-[#eef2ff] border-[#c7d2fe] focus:border-[#5850ec] text-[#312e81]';
+                        return `<input type="text" id="${id}" value="${val}" class="${inputClass}" ${window.isSubmitted ? 'readonly' : ''}>${feedbackHtml}`;
+                    };
+                    
+                    return `
+                    <div class="p-6 bg-gray-50 min-h-full flex flex-col gap-6">
+                        <div class="bg-white border border-gray-200 rounded-[24px] p-8 shadow-sm text-[16px] text-gray-700 leading-[3rem]">
+                            <p>
+                                Yesterday, Mr. John (1. open) ${renderInput('ht-1')} the office door early. He (2. carry) ${renderInput('ht-2')} a heavy box of documents. 
+                                When he (3. enter) ${renderInput('ht-3')} the building, the staff (4. stand) ${renderInput('ht-4')} near the desk. 
+                                They (5. stare) ${renderInput('ht-5')} at the new machine. John (6. prepare) ${renderInput('ht-6')} for the presentation.
+                                At 9 AM, the team (7. gather) ${renderInput('ht-7')} in the center room. John (8. present) ${renderInput('ht-8')} the new plan on the screen. 
+                                The audience (9. listen to) ${renderInput('ht-9', 110)} him carefully. They (10. examine) ${renderInput('ht-10')} the graphs and (11. review) ${renderInput('ht-11')} the budget. 
+                                The manager (12. approve) ${renderInput('ht-12')} the project.
+                            </p>
+                            <p>
+                                After the meeting, John (13. assign) ${renderInput('ht-13')} tasks to the team. He (14. distribute) ${renderInput('ht-14', 110)} the notebooks. 
+                                The receptionist (15. type) ${renderInput('ht-15')} an email, and the worker (16. adjust) ${renderInput('ht-16')} the equipment. 
+                                They (17. submit) ${renderInput('ht-17')} the report before lunch.
+                                For lunch, they (18. cross) ${renderInput('ht-18')} the street to a restaurant. They (19. order) ${renderInput('ht-19')} food and (20. eat) ${renderInput('ht-20')} a big meal. 
+                                John (21. drink) ${renderInput('ht-21')} a glass of water. They (22. talk) ${renderInput('ht-22')} about the new system.
+                            </p>
+                            <p>
+                                In the afternoon, they returned to the office. John (23. organize) ${renderInput('ht-23')} his desk and (24. put away) ${renderInput('ht-24', 110)} the binders. 
+                                The cleaner (25. clean) ${renderInput('ht-25')} the floor and (26. empty) ${renderInput('ht-26')} the bin. 
+                                At 5 PM, everyone left. John (27. close) ${renderInput('ht-27')} the windows. He (28. hike) ${renderInput('ht-28')} through the park to go home. 
+                                On the way, he (29. see) ${renderInput('ht-29')} a clothing shop. He (30. wear) ${renderInput('ht-30')} an old sweater, so he (31. stop) ${renderInput('ht-31')} to buy a new one. 
+                                He (32. pay for) ${renderInput('ht-32')} it at the counter. The cashier (33. give) ${renderInput('ht-33')} him the receipt. 
+                                Finally, he went to his bedroom, (34. take off) ${renderInput('ht-34', 110)} his shoes, and (35. rest) ${renderInput('ht-35')} on the bed.
+                            </p>
+                        </div>
+                        <div class="flex flex-col gap-3">
+                            ${Array.from({length: 35}, (_, i) => {
+                                const id = `ht-${i+1}`;
+                                const val = window.appState.inputs[id] || '';
+                                const isCorrect = window.ANSWERS['hoan-thanh'][id].split('|').some(ans => val.trim().toLowerCase() === ans.toLowerCase());
+                                return window.isSubmitted ? renderExplanation('hoan-thanh', id, val, isCorrect) : '';
+                            }).join('')}
+                        </div>
+                    </div>`;
+                }
+            },
+            {
+                id: 'chia-thi', label: 'Chia thì', title: 'VERB CONJUGATION', subtitle: '35 SENTENCES PRACTICE',
+                leftContent: `
+                <div class="p-6 bg-white min-h-full">
+                    <div class="border border-orange-100 bg-[#fffbf4] rounded-[24px] p-6 shadow-sm">
+                        <h3 class="text-[18px] font-bold text-gray-900 mb-4">Bài tập Chia thì động từ (35 câu).</h3>
+                        <p class="text-[#4a5568] text-[16px] leading-relaxed">Chia các động từ trong ngoặc ở thì Quá khứ đơn (Past Simple).</p>
+                    </div>
+                </div>`,
+                rightContentFn: () => {
+                    const questions = [
+                        { pre: 'She (wear)', post: 'a beautiful dress to the party last night.' },
+                        { pre: 'They (use)', post: 'the computer to type the report yesterday.' },
+                        { pre: 'He (water)', post: 'the plants in the garden this morning.' },
+                        { pre: 'I (arrange)', post: 'the books on the shelf last week.' },
+                        { pre: 'The worker (put)', post: 'the heavy equipment down.' },
+                        { pre: 'The car (stop)', post: 'at the traffic light.' },
+                        { pre: 'I (read)', post: 'that document two days ago.' },
+                        { pre: 'We (play)', post: 'football in the park yesterday.' },
+                        { pre: 'They (watch)', post: 'a movie on the screen last evening.' },
+                        { pre: 'The student (study)', post: 'hard for the exam.' },
+                        { pre: 'The baby (sleep)', post: 'peacefully in the bedroom.' },
+                        { pre: 'She (sing)', post: 'a lovely song at the concert.' },
+                        { pre: 'We (have)', post: 'a great meal at the restaurant.' },
+                        { pre: 'He (drive)', post: 'a truck to the city center.' },
+                        { pre: 'The boy (ride)', post: 'his bike to school yesterday.' },
+                        { pre: 'The mechanic (fix)', post: 'the machine yesterday.' },
+                        { pre: 'They (lift)', post: 'the weights in the gym.' },
+                        { pre: 'We (paint)', post: 'the wall blue.' },
+                        { pre: 'She (work)', post: 'in the office late last night.' },
+                        { pre: 'He (reach)', post: 'for the key on the desk.' },
+                        { pre: 'I (look)', post: 'through the window.' },
+                        { pre: 'They (install)', post: 'a new system yesterday.' },
+                        { pre: 'The dog (lie)', post: 'on the floor all morning.' },
+                        { pre: 'The customer (pay for)', post: 'the items at the check-out counter.' },
+                        { pre: 'She (sweep)', post: 'the floor of the shop.' },
+                        { pre: 'The candidate (try)', post: 'to answer the question.' },
+                        { pre: 'He (polish)', post: 'his shoes.' },
+                        { pre: 'The shop (display)', post: 'new clothes in the window.' },
+                        { pre: 'We (adjust)', post: 'the budget last quarter.' },
+                        { pre: 'My mother (cook)', post: 'vegetables for dinner.' },
+                        { pre: 'He (climb)', post: 'the stairs to the roof.' },
+                        { pre: 'They (plant)', post: 'a tree in the garden.' },
+                        { pre: 'The manager (sign)', post: 'the application form.' },
+                        { pre: 'The server (pour)', post: 'water into the glass.' },
+                        { pre: 'I (catch)', post: 'the bus to the airport.' }
+                    ];
+
+                    const renderInput = (id, width=120) => {
+                        const val = escapeHtml(window.appState.inputs[id] || '');
+                        const correctVal = window.ANSWERS['chia-thi'][id];
+                        let isCorrect = correctVal.split('|').some(ans => val.trim().toLowerCase() === ans.toLowerCase());
+                        let displayCorrect = correctVal.split('|')[0];
+                        let inputClass = `w-[${width}px] h-[34px] border-b-[2px] outline-none text-center px-1 font-medium align-middle inline-block mx-1 transition-colors text-[15px] `;
+                        let feedbackHtml = '';
+                        if (window.isSubmitted) {
+                            if (isCorrect) inputClass += 'bg-green-50 border-green-500 text-green-700 font-bold';
+                            else {
+                                inputClass += 'bg-red-50 border-red-500 text-red-700 line-through';
+                                feedbackHtml = `<span class="text-green-600 font-bold text-[15px] mx-1 border-b-[2px] border-green-500 px-1 leading-[30px] inline-block align-middle">${displayCorrect}</span>`;
+                            }
+                        } else inputClass += 'bg-[#eef2ff] border-[#c7d2fe] focus:border-[#5850ec] text-[#312e81]';
+                        return `<input type="text" id="${id}" value="${val}" class="${inputClass}" ${window.isSubmitted ? 'readonly' : ''}>${feedbackHtml}`;
+                    };
+
+                    return `<div class="p-6 bg-gray-50 min-h-full">
+                        <div class="flex flex-col gap-4">
+                        ${questions.map((q, idx) => {
+                            const id = `ct-${idx+1}`;
+                            const val = window.appState.inputs[id] || '';
+                            const isCorrect = window.ANSWERS['chia-thi'][id].split('|').some(ans => val.trim().toLowerCase() === ans.toLowerCase());
+                            return `
+                            <div class="bg-white border border-gray-200 rounded-xl p-5 shadow-sm">
+                                <div class="text-[16px] flex items-center flex-wrap gap-2 leading-loose">
+                                    <span class="bg-[#fef2e0] text-[#ea580c] px-3 py-1 rounded-lg mr-2 text-[14px] font-bold shrink-0">Câu ${idx+1}</span>
+                                    <span>${q.pre}</span>
+                                    ${renderInput(id, 120)}
+                                    <span>${q.post}</span>
+                                </div>
+                                ${renderExplanation('chia-thi', id, val, isCorrect)}
+                            </div>`
+                        }).join('')}
+                        </div>
+                    </div>`;
+                }
+            },
+            {
+                id: 'tim-loi', label: 'Tìm lỗi sai', title: 'ERROR IDENTIFICATION', subtitle: '35 QUESTIONS',
+                leftContent: `
+                <div class="p-6 bg-white min-h-full">
+                    <div class="border border-orange-100 bg-[#fffbf4] rounded-[24px] p-6 shadow-sm">
+                        <h3 class="text-[18px] font-bold text-gray-900 mb-4">Bài tập Tìm lỗi sai (35 câu).</h3>
+                        <p class="text-[#4a5568] text-[16px] leading-relaxed">Chọn phần gạch chân chứa lỗi sai (chủ yếu liên quan đến cách chia động từ Quá khứ đơn).</p>
+                    </div>
+                </div>`,
+                rightContentFn: () => {
+                    const sentences = [
+                        'She <u class="font-bold text-blue-800">weared</u> (A) a <u class="font-bold text-blue-800">sweater</u> (B) to the <u class="font-bold text-blue-800">park</u> (C) <u class="font-bold text-blue-800">yesterday</u> (D).',
+                        'He <u class="font-bold text-blue-800">put</u> (A) the <u class="font-bold text-blue-800">book</u> (B) on the <u class="font-bold text-blue-800">desk</u> (C) and <u class="font-bold text-blue-800">leaved</u> (D).',
+                        'The <u class="font-bold text-blue-800">students</u> (A) <u class="font-bold text-blue-800">are</u> (B) <u class="font-bold text-blue-800">playing</u> (C) football <u class="font-bold text-blue-800">last week</u> (D).',
+                        'I <u class="font-bold text-blue-800">buyed</u> (A) some <u class="font-bold text-blue-800">vegetables</u> (B) at the <u class="font-bold text-blue-800">shop</u> (C) <u class="font-bold text-blue-800">yesterday</u> (D).',
+                        'They <u class="font-bold text-blue-800">did not</u> (A) <u class="font-bold text-blue-800">went</u> (B) to <u class="font-bold text-blue-800">school</u> (C) <u class="font-bold text-blue-800">yesterday</u> (D).',
+                        '<u class="font-bold text-blue-800">Did</u> (A) she <u class="font-bold text-blue-800">finished</u> (B) her <u class="font-bold text-blue-800">homework</u> (C) last <u class="font-bold text-blue-800">night</u> (D)?',
+                        'We <u class="font-bold text-blue-800">eat</u> (A) a <u class="font-bold text-blue-800">big</u> (B) meal at the <u class="font-bold text-blue-800">restaurant</u> (C) <u class="font-bold text-blue-800">yesterday</u> (D).',
+                        'The <u class="font-bold text-blue-800">manager</u> (A) <u class="font-bold text-blue-800">assign</u> (B) a new <u class="font-bold text-blue-800">task</u> (C) <u class="font-bold text-blue-800">last Monday</u> (D).',
+                        'She <u class="font-bold text-blue-800">tryed</u> (A) to <u class="font-bold text-blue-800">open</u> (B) the <u class="font-bold text-blue-800">door</u> (C) but it was <u class="font-bold text-blue-800">locked</u> (D).',
+                        'He <u class="font-bold text-blue-800">stoped</u> (A) the <u class="font-bold text-blue-800">car</u> (B) near the <u class="font-bold text-blue-800">bank</u> (C) <u class="font-bold text-blue-800">yesterday</u> (D).',
+                        'I <u class="font-bold text-blue-800">readed</u> (A) the <u class="font-bold text-blue-800">document</u> (B) about the <u class="font-bold text-blue-800">project</u> (C) <u class="font-bold text-blue-800">carefully</u> (D).',
+                        'They <u class="font-bold text-blue-800">singed</u> (A) a <u class="font-bold text-blue-800">beautiful</u> (B) song at the <u class="font-bold text-blue-800">party</u> (C) last <u class="font-bold text-blue-800">night</u> (D).',
+                        'We <u class="font-bold text-blue-800">haved</u> (A) a <u class="font-bold text-blue-800">meeting</u> (B) in the <u class="font-bold text-blue-800">office</u> (C) <u class="font-bold text-blue-800">yesterday</u> (D).',
+                        'She <u class="font-bold text-blue-800">drived</u> (A) to the <u class="font-bold text-blue-800">airport</u> (B) to <u class="font-bold text-blue-800">pick up</u> (C) her <u class="font-bold text-blue-800">friend</u> (D).',
+                        'He <u class="font-bold text-blue-800">ride</u> (A) a <u class="font-bold text-blue-800">bike</u> (B) in the <u class="font-bold text-blue-800">park</u> (C) <u class="font-bold text-blue-800">two days ago</u> (D).',
+                        'The <u class="font-bold text-blue-800">worker</u> (A) <u class="font-bold text-blue-800">fixt</u> (B) the <u class="font-bold text-blue-800">machine</u> (C) in the <u class="font-bold text-blue-800">factory</u> (D).',
+                        'I <u class="font-bold text-blue-800">see</u> (A) a <u class="font-bold text-blue-800">beautiful</u> (B) painting on the <u class="font-bold text-blue-800">wall</u> (C) <u class="font-bold text-blue-800">yesterday</u> (D).',
+                        'She <u class="font-bold text-blue-800">sweeped</u> (A) the <u class="font-bold text-blue-800">floor</u> (B) of her <u class="font-bold text-blue-800">bedroom</u> (C) <u class="font-bold text-blue-800">this morning</u> (D).',
+                        'They <u class="font-bold text-blue-800">payed</u> (A) for the <u class="font-bold text-blue-800">meal</u> (B) at the <u class="font-bold text-blue-800">counter</u> (C) <u class="font-bold text-blue-800">yesterday</u> (D).',
+                        'The <u class="font-bold text-blue-800">dog</u> (A) <u class="font-bold text-blue-800">lied</u> (B) on the <u class="font-bold text-blue-800">bench</u> (C) in the <u class="font-bold text-blue-800">garden</u> (D).',
+                        'He <u class="font-bold text-blue-800">catch</u> (A) the <u class="font-bold text-blue-800">ball</u> (B) during the <u class="font-bold text-blue-800">game</u> (C) <u class="font-bold text-blue-800">yesterday</u> (D).',
+                        'She <u class="font-bold text-blue-800">hang</u> (A) the <u class="font-bold text-blue-800">coat</u> (B) on the <u class="font-bold text-blue-800">hook</u> (C) <u class="font-bold text-blue-800">last night</u> (D).',
+                        'We <u class="font-bold text-blue-800">drinked</u> (A) <u class="font-bold text-blue-800">water</u> (B) from the <u class="font-bold text-blue-800">glass</u> (C) <u class="font-bold text-blue-800">yesterday</u> (D).',
+                        'He <u class="font-bold text-blue-800">writed</u> (A) a <u class="font-bold text-blue-800">report</u> (B) for the <u class="font-bold text-blue-800">manager</u> (C) <u class="font-bold text-blue-800">last week</u> (D).',
+                        'They <u class="font-bold text-blue-800">give</u> (A) me a <u class="font-bold text-blue-800">key</u> (B) to the <u class="font-bold text-blue-800">office</u> (C) <u class="font-bold text-blue-800">yesterday</u> (D).',
+                        'The <u class="font-bold text-blue-800">team</u> (A) <u class="font-bold text-blue-800">builded</u> (B) a new <u class="font-bold text-blue-800">system</u> (C) <u class="font-bold text-blue-800">last year</u> (D).',
+                        'She <u class="font-bold text-blue-800">keeped</u> (A) the <u class="font-bold text-blue-800">document</u> (B) in a <u class="font-bold text-blue-800">safe</u> (C) <u class="font-bold text-blue-800">place</u> (D).',
+                        'I <u class="font-bold text-blue-800">thinked</u> (A) about the <u class="font-bold text-blue-800">plan</u> (B) for the <u class="font-bold text-blue-800">project</u> (C) <u class="font-bold text-blue-800">all day</u> (D).',
+                        'He <u class="font-bold text-blue-800">standed</u> (A) near the <u class="font-bold text-blue-800">doorway</u> (B) of the <u class="font-bold text-blue-800">building</u> (C) <u class="font-bold text-blue-800">yesterday</u> (D).',
+                        'She <u class="font-bold text-blue-800">take</u> (A) off her <u class="font-bold text-blue-800">shoes</u> (B) before <u class="font-bold text-blue-800">entering</u> (C) the <u class="font-bold text-blue-800">room</u> (D).',
+                        'They <u class="font-bold text-blue-800">did not</u> (A) <u class="font-bold text-blue-800">understood</u> (B) the <u class="font-bold text-blue-800">lesson</u> (C) <u class="font-bold text-blue-800">yesterday</u> (D).',
+                        'He <u class="font-bold text-blue-800">was</u> (A) <u class="font-bold text-blue-800">work</u> (B) in the <u class="font-bold text-blue-800">garden</u> (C) when it <u class="font-bold text-blue-800">rained</u> (D).',
+                        '<u class="font-bold text-blue-800">Was</u> (A) they <u class="font-bold text-blue-800">at</u> (B) the <u class="font-bold text-blue-800">bank</u> (C) <u class="font-bold text-blue-800">last Monday</u> (D)?',
+                        'The <u class="font-bold text-blue-800">teacher</u> (A) <u class="font-bold text-blue-800">teached</u> (B) a new <u class="font-bold text-blue-800">lesson</u> (C) <u class="font-bold text-blue-800">yesterday</u> (D).',
+                        'The <u class="font-bold text-blue-800">waiter</u> (A) <u class="font-bold text-blue-800">spill</u> (B) water on the <u class="font-bold text-blue-800">table</u> (C) <u class="font-bold text-blue-800">yesterday</u> (D).'
+                    ];
+
+                    return `<div class="p-6 bg-gray-50 min-h-full">
+                        <div class="flex flex-col gap-4">
+                        ${sentences.map((text, idx) => {
+                            const id = `tl-${idx+1}`;
+                            const userAns = window.appState.radios[id];
+                            const options = ['A', 'B', 'C', 'D'];
+                            const isCorrectOpt = window.ANSWERS['tim-loi'][id] === userAns;
+                            return `
+                            <div class="bg-white border border-gray-200 rounded-xl p-5 shadow-sm">
+                                <div class="text-[16px] mb-4 leading-relaxed flex items-center flex-wrap gap-2">
+                                    <span class="bg-[#fef2e0] text-[#ea580c] px-3 py-1 rounded-lg mr-2 text-[14px] font-bold shrink-0">Câu ${idx+1}</span>
+                                    <span>${text}</span>
+                                </div>
+                                <div class="flex gap-3 w-full md:max-w-[400px]">
+                                    ${options.map(opt => {
+                                        let btnClass = 'border-gray-200 hover:bg-gray-50';
+                                        if (window.isSubmitted) {
+                                            if (!userAns) {
+                                                if (window.ANSWERS['tim-loi'][id] === opt) {
+                                                    btnClass = 'border-green-500 bg-green-50 text-green-700 font-bold';
+                                                } else {
+                                                    btnClass = 'border-red-300 bg-red-50 text-red-600';
+                                                }
+                                            } else {
+                                                if (userAns === opt) {
+                                                    btnClass = isCorrectOpt ? 'border-green-500 bg-green-50 text-green-700 font-bold' : 'border-red-500 bg-red-50 text-red-700 font-bold';
+                                                } else if (window.ANSWERS['tim-loi'][id] === opt) {
+                                                    btnClass = 'border-green-500 bg-green-50 text-green-700 font-bold';
+                                                } else {
+                                                    btnClass = 'border-gray-200 opacity-50';
+                                                }
+                                            }
+                                        } else {
+                                            if (userAns === opt) {
+                                                btnClass = 'border-orange-500 bg-orange-50 font-bold text-orange-700';
+                                            }
+                                        }
+                                        return `<label class="flex-1 text-center py-2 px-4 border rounded-lg cursor-pointer text-[15px] transition-colors ${btnClass}">
+                                            <input type="radio" name="${id}" value="${opt}" ${window.isSubmitted ? 'disabled' : ''} ${userAns === opt ? 'checked' : ''} class="hidden"> ${opt}
+                                        </label>`;
+                                    }).join('')}
+                                </div>
+                                ${renderExplanation('tim-loi', id, userAns, isCorrectOpt)}
+                            </div>`
+                        }).join('')}
+                        </div>
+                    </div>`;
+                }
+            }
+        ];
+
+        function renderApp() {
+            tabsContainer.innerHTML = TABS_DATA.map(tab => `<button onclick="switchTab('${tab.id}')" class="whitespace-nowrap px-6 py-2.5 rounded-full text-[17px] font-semibold transition-all ${tab.id === activeTabId ? 'bg-[#5850ec] text-white shadow-md' : 'bg-white text-[#5850ec] border border-gray-200 hover:bg-purple-50'}">${tab.label}</button>`).join('');
+            const active = TABS_DATA.find(t => t.id === activeTabId);
+            headerTitle.textContent = active.title;
+            headerSubtitle.textContent = active.subtitle;
+            leftPanel.innerHTML = active.leftContentFn ? active.leftContentFn() : active.leftContent;
+            rightPanel.innerHTML = active.rightContentFn ? active.rightContentFn() : active.rightContent;
+            leftPanel.style.width = `${splitRatio}%`;
+            rightPanel.style.width = `${100 - splitRatio}%`;
+            setTimeout(() => { restoreState(); updateFooter(); }, 0);
+        }
+
+        window.switchTab = function(id) { 
+            activeTabId = id; 
+            saveCurrentState();
+            renderApp(); 
+        };
+
+        let isDragging = false;
+        resizer.addEventListener('mousedown', () => { isDragging = true; document.body.classList.add('no-select'); });
+        document.addEventListener('mousemove', (e) => { if (isDragging) {
+            const rect = mainContainer.getBoundingClientRect();
+            splitRatio = Math.max(20, Math.min(80, ((e.clientX - rect.left) / rect.width) * 100));
+            saveCurrentState();
+            renderApp();
+        }});
+        document.addEventListener('mouseup', () => { isDragging = false; document.body.classList.remove('no-select'); });
+        
+        renderApp();
+    </script>
+</body>
+</html>
